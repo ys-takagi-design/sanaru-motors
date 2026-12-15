@@ -279,10 +279,10 @@
       <!-- Left: Guitar-Pick Logo + Brand Title -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
         <div class="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">
-          <img src="logo-icon.png"
+          <img src="./ロゴ_透過.png"
                alt="SANARU MOTORS ロゴ"
                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-               onerror="this.classList.add('hidden'); document.getElementById('svg-logo-header-fallback').classList.remove('hidden');" />
+               onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-header-fallback')" />
           <svg id="svg-logo-header-fallback" class="hidden w-11 h-11 sm:w-12 sm:h-12 drop-shadow-[2px_2px_0_#161616]" aria-label="SANARU MOTORS エンブレム">
             <use href="#sanaru-guitar-pick-emblem"></use>
           </svg>
@@ -342,12 +342,12 @@
       <!-- Full-Bleed Ken Burns Background Photography (2 Scenes) -->
       <div class="absolute inset-0 z-0 overflow-hidden">
         <!-- Scene 01: ROOFTOP TENT -->
-        <img src="IMG_5674.jpeg"
+        <img src="./IMG_5674.jpeg"
              alt="青空の下でルーフテントを展開したカスタムジムニー"
              class="hero-slide hero-kenburns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1800&q=85';" />
         <!-- Scene 02: AUTUMN TRAIL -->
-        <img src="IMG_6788.jpeg"
+        <img src="./IMG_6788.jpeg"
              alt="紅葉の山道を走るカスタムジムニー"
              class="hero-slide hero-kenburns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=1800&q=85';" />
@@ -400,10 +400,10 @@
           <!-- Right: Floating Guitar-Pick Emblem -->
           <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-start gap-4">
             <div class="emblem-float relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">
-              <img src="logo-icon.png"
+              <img src="./ロゴ_透過.png"
                    alt="SANARU MOTORS エンブレム"
                    class="w-full h-full object-contain drop-shadow-[5px_5px_0_#161616]"
-                   onerror="this.classList.add('hidden'); document.getElementById('svg-logo-hero-fallback').classList.remove('hidden');" />
+                   onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-hero-fallback')" />
               <svg id="svg-logo-hero-fallback" class="hidden w-full h-full drop-shadow-[5px_5px_0_#161616]" aria-label="SANARU MOTORS ギターピックエンブレム">
                 <use href="#sanaru-guitar-pick-emblem"></use>
               </svg>
@@ -508,7 +508,7 @@
           <div class="lg:col-span-6 reveal relative pb-10 sm:pb-12">
             <div class="mag-box mag-box-hover rounded-2xl overflow-hidden bg-forest p-2.5">
               <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-paperdark">
-                <img src="JPEG画像(3).jpeg"
+                <img src="./JPEG画像(3).jpeg"
                      alt="青空天井と丸太の柱があるサナルモータース店内吹き抜け"
                      class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
                      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80';" />
@@ -522,10 +522,10 @@
             <!-- Overlapping Sub Photo: Wooden Wall Sign Close-up -->
             <div class="absolute -bottom-1 right-2 sm:right-5 w-40 sm:w-52 bg-paper border-2 border-ink rounded-xl p-1.5 pb-3 shadow-[6px_6px_0_#161616] rotate-3 hover:rotate-0 transition-transform duration-300 z-10">
               <div class="aspect-[4/3] rounded-lg overflow-hidden border border-ink/30 bg-paperdark">
-                <img src="JPEG画像 (1).jpeg"
+                <img src="./JPEG画像 (1).jpeg"
                      alt="丸太壁に掛かったSANARU・MTオレンジ看板アップ"
                      class="w-full h-full object-cover object-center"
-                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80';" />
+                     onerror="handleImageFallback(this, './sanaru-sign-closeup.jpeg', 'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80')" />
               </div>
               <p class="mt-1.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-ink tracking-wider">
                 ORIGINAL SIGN // 1976
@@ -564,10 +564,10 @@
           <!-- Model 1: GI-A1.3 -->
           <article class="reveal group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink">
-              <img src="グレー オレンジ モダン セール Instagram投稿 (8).png"
+              <img src="./グレー オレンジ モダン セール Instagram投稿 (8).png"
                    alt="GIWORKS GI-A1.3 ルーフトップテント 新型"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80';" />
+                   onerror="handleImageFallback(this, './グレー オレンジ モダン セール Instagram投稿 (2).png', 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80')" />
               <span class="absolute top-3 left-3 bg-sunset text-paper border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 HARD SHELL TENT
               </span>
@@ -579,7 +579,7 @@
                   ハードシェル最薄クラス14cm、設営約1分、大人2名対応。ジムニー専用マウントにも対応する新型フラッグシップモデル。
                 </p>
               </div>
-              <a href="https://www.giwork-s.com/products/gia13" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
                  class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
                 <span>施工事例・公式詳細を見る</span>
                 <span class="font-mono text-base">↗</span>
@@ -590,10 +590,10 @@
           <!-- Model 2: GI-A1.28 -->
           <article class="reveal group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink">
-              <img src="グレー オレンジ モダン セール Instagram投稿 (6).png"
+              <img src="./グレー オレンジ モダン セール Instagram投稿 (6).png"
                    alt="GIWORKS GI-A1.28 ルーフトップテント＆オーニング"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80';" />
+                   onerror="handleImageFallback(this, './グレー オレンジ モダン セール Instagram投稿 (5).png', 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80')" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 AWNING &amp; TENT
               </span>
@@ -605,7 +605,7 @@
                   高純度アルミ合金シェルの軽量タフ設計。270度サイドオーニング展開にも対応し、街乗りとフィールドを自在に繋ぎます。
                 </p>
               </div>
-              <a href="https://www.giwork-s.com/products/gia128" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
                  class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
                 <span>施工事例・公式詳細を見る</span>
                 <span class="font-mono text-base">↗</span>
@@ -644,10 +644,10 @@
           <!-- Model 1: ちょいCam 豊 -->
           <article class="reveal group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#2A0E2E] border-b-2 border-ink">
-              <img src="グレー オレンジ モダン セール Instagram投稿 - 2 (4).png"
+              <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (4).png"
                    alt="ちょいCam 豊（ゆたか）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1527786356703-4b100091cd2c?auto=format&fit=crop&w=1200&q=80';" />
+                   onerror="handleImageFallback(this, './choicam-yutaka.jpg', 'https://images.unsplash.com/photo-1527786356703-4b100091cd2c?auto=format&fit=crop&w=1200&q=80')" />
               <span class="absolute top-3 left-3 bg-forest text-paper border-2 border-paper px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 最上位フル装備モデル
               </span>
@@ -662,7 +662,7 @@
                   三河の家具職人が手掛けた最上位フル装備モデル。大容量収納キャビネット＆テーブル＆全面フラットベッドで快適な旅を叶えます。
                 </p>
               </div>
-              <a href="https://choi-cam.com/lineup/yutaka_suzuki/" target="_blank" rel="noopener noreferrer"
+              <a href="https://choi-cam.com/lineup/yutaka/" target="_blank" rel="noopener noreferrer"
                  class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
                 <span>施工事例・公式詳細を見る</span>
                 <span class="font-mono text-base">↗</span>
@@ -673,10 +673,10 @@
           <!-- Model 2: ちょいCam 歩 -->
           <article class="reveal group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#6E45E2] border-b-2 border-ink">
-              <img src="グレー オレンジ モダン セール Instagram投稿 - 2 (3).png"
+              <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (3).png"
                    alt="ちょいCam 歩（あゆみ）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=80';" />
+                   onerror="handleImageFallback(this, './choicam-ayumu.jpg', 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=80')" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 シンプル＆広々空間
               </span>
@@ -691,7 +691,7 @@
                   必要十分な装備をコンパクトに凝縮。日常使いのお買い物から週末の車中泊旅まで軽快にこなす頼もしい相棒です。
                 </p>
               </div>
-              <a href="https://choi-cam.com/lineup/ayumi_suzuki/" target="_blank" rel="noopener noreferrer"
+              <a href="https://choi-cam.com/lineup/ayumu/" target="_blank" rel="noopener noreferrer"
                  class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
                 <span>施工事例・公式詳細を見る</span>
                 <span class="font-mono text-base">↗</span>
@@ -718,7 +718,7 @@
         <!-- Wide Shop Exterior Photo -->
         <div class="reveal mag-box rounded-2xl overflow-hidden bg-paper p-2.5 mb-10">
           <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden border-2 border-ink">
-            <img src="JPEG画像 (2).jpeg"
+            <img src="./JPEG画像 (2).jpeg"
                  alt="有限会社サナルモータース 店舗外観"
                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1600&q=80';" />
@@ -901,7 +901,7 @@
         <!-- Top Row: 4 Clickable PDF Document Cards (2x2 Grid) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
           <!-- DOC 01: FD宣言 -->
-          <button type="button" onclick="openPdfModal('FD宣言（お客様本位の業務運営方針）', 'fd-sengen.pdf')"
+          <button type="button" onclick="openPdfModal('FD宣言（お客様本位の業務運営方針）', './fd-sengen.pdf')"
                   class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 01 // PDF</span>
@@ -918,7 +918,7 @@
           </button>
 
           <!-- DOC 02: 勧誘方針 -->
-          <button type="button" onclick="openPdfModal('勧誘方針（金融商品販売法に基づく方針）', 'document-2.pdf')"
+          <button type="button" onclick="openPdfModal('勧誘方針（金融商品販売法に基づく方針）', './document-2.pdf')"
                   class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 02 // PDF</span>
@@ -935,7 +935,7 @@
           </button>
 
           <!-- DOC 03: プライバシーポリシー -->
-          <button type="button" onclick="openPdfModal('プライバシーポリシー（個人情報保護方針）', 'document-3.pdf')"
+          <button type="button" onclick="openPdfModal('プライバシーポリシー（個人情報保護方針）', './document-3.pdf')"
                   class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 03 // PDF</span>
@@ -952,7 +952,7 @@
           </button>
 
           <!-- DOC 04: 比較推奨販売方針 -->
-          <button type="button" onclick="openPdfModal('比較推奨販売方針（保険募集に関する方針）', 'document-4.pdf')"
+          <button type="button" onclick="openPdfModal('比較推奨販売方針（保険募集に関する方針）', './document-4.pdf')"
                   class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 04 // PDF</span>
@@ -1077,10 +1077,10 @@
         <!-- Brand & Official Color SNS Buttons -->
         <div class="md:col-span-5 flex items-start gap-3.5">
           <div class="w-12 h-12 shrink-0 flex items-center justify-center">
-            <img src="logo-icon.png"
+            <img src="./ロゴ_透過.png"
                  alt="サナルモータース ロゴ"
                  class="w-full h-full object-contain"
-                 onerror="this.classList.add('hidden'); document.getElementById('svg-logo-footer-fallback').classList.remove('hidden');" />
+                 onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-footer-fallback')" />
             <svg id="svg-logo-footer-fallback" class="hidden w-12 h-12" aria-label="サナルモータース エンブレム">
               <use href="#sanaru-guitar-pick-emblem"></use>
             </svg>
@@ -1165,36 +1165,36 @@
        ========================================================= -->
   <script>
     /* ---------------------------------------------------------
-       1. Google Sheets CSV Auto-Load for NEWS & HOLIDAYS
-       公開したGoogleスプレッドシートのCSV URLを下記に貼り付けると自動反映されます。
-       （1列目: 日付 / 2列目: カテゴリ / 3列目: 本文）
+       0. Reliable Chained Image & Logo Fallback Helpers
        --------------------------------------------------------- */
-    const NEWS_SHEET_CSV_URL = "";
-
-    const DEFAULT_NEWS_ITEMS = [
-      { date: "2026.08.01", category: "休業日", text: "夏季・年末年始休業のお知らせ：お盆・年末年始の休業日程は決まり次第こちらと公式LINEにてご案内いたします。" },
-      { date: "2026.07.15", category: "お知らせ", text: "GIWORKSデモカー店頭展示中！ルーフテントの展開体験もお気軽にお声がけください。" },
-      { date: "2026.07.01", category: "お知らせ", text: "軽キャンパー「ちょいCam」実車見学受付中！普段使い＆車中泊の仕様をご案内します。" }
-    ];
-
-    function getNewsBadgeClass(category) {
-      if (category.includes("休業")) return "bg-sompored text-white";
-      return "bg-forest text-paper";
+    function handleLogoFallback(img, secondarySrc, svgFallbackId) {
+      if (!img.dataset.triedSecondary) {
+        img.dataset.triedSecondary = "true";
+        img.src = secondarySrc;
+      } else {
+        img.onerror = null;
+        img.classList.add("hidden");
+        const svgEl = document.getElementById(svgFallbackId);
+        if (svgEl) svgEl.classList.remove("hidden");
+      }
     }
 
-    function renderNews(items) {
-      const list = document.getElementById("news-list");
-      if (!list) return;
-      list.innerHTML = items.slice(0, 5).map(item => `
-        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="font-mono text-xs font-bold text-ink/70">${item.date}</span>
-            <span class="${getNewsBadgeClass(item.category)} px-2.5 py-0.5 rounded font-sans font-bold text-[11px] border border-ink">
-              ${item.category}
-            </span>
-          </div>
-          <p class="font-sans text-xs sm:text-sm text-ink font-medium leading-relaxed">
-            ${item.text}
+    function handleImageFallback(img, secondarySrc, stockFallbackUrl) {
+      if (!img.dataset.triedSecondary) {
+        img.dataset.triedSecondary = "true";
+        img.src = secondarySrc;
+      } else {
+        img.onerror = null;
+        img.src = stockFallbackUrl;
+      }
+    }
+
+    /* ---------------------------------------------------------
+       1. Google Sheets CSV Auto-Load for NEWS & HOLIDAYS
+// ... existing code ... -->
+    setInterval(() => {
+      switchHeroScene(currentHeroIndex === 0 ? 1 : 0);
+    }, 6000);
           </p>
         </li>
       `).join("");
