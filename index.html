@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SANARU MOTORS | 有限会社 サナルモータース — 楽しいを探そう。整備士が、遊びを設計する。</title>
 
-  <!-- Google Fonts: Oswald, Space Mono, Noto Sans JP, Zen Kaku Gothic New -->
+  <!-- Google Fonts: Oswald / Bebas Neue / Noto Sans JP / Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,15 +20,16 @@
             paper: '#FAF6EE',
             paperdark: '#F1E9D8',
             forest: '#133224',
-            ink: '#161616',
-            sunset: '#E85D22',
+            ink: '#141A17',
             mustard: '#D9A02E',
+            sunset: '#E85D1A',
             linegreen: '#06C755',
             sompored: '#E60012',
           },
           fontFamily: {
-            poster: ['"Oswald"', 'sans-serif'],
-            sans: ['"Zen Kaku Gothic New"', '"Noto Sans JP"', 'sans-serif'],
+            poster: ['"Bebas Neue"', '"Oswald"', 'sans-serif'],
+            oswald: ['"Oswald"', 'sans-serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
             mono: ['"Space Mono"', 'monospace'],
           },
         },
@@ -37,64 +38,65 @@
   </script>
 
   <style>
+    /* 横スクロールのみ防止し、縦方向の描画や高さを絶対に制限しない */
     html, body {
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
+      overflow-x: clip;
       background-color: #FAF6EE;
-      color: #161616;
-      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      color: #141A17;
+      font-family: 'Noto Sans JP', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Vintage Paper Texture */
+    /* クリーム紙の微細なドットテクスチャ */
     .paper-grain {
-      background-image: radial-gradient(rgba(22, 22, 22, 0.05) 1px, transparent 0);
+      background-image: radial-gradient(rgba(20, 26, 23, 0.05) 1px, transparent 0);
       background-size: 20px 20px;
     }
 
-    /* Subtle Graph-Paper Grid for Philosophy Spread */
+    /* マガジン風 方眼グリッド背景 */
     .graph-grid {
       background-color: #FAF6EE;
       background-image:
-        linear-gradient(to right, rgba(22, 22, 22, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 22, 22, 0.065) 1px, transparent 1px);
+        linear-gradient(to right, rgba(20, 26, 23, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 26, 23, 0.065) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
-    /* Neo-Vintage Magazine Ink Border & Hard Offset Shadow */
+    /* ネオヴィンテージ・マガジン枠＆ハードシャドウ */
     .mag-box {
-      border: 2px solid #161616;
-      box-shadow: 5px 5px 0px #161616;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 2px solid #141A17;
+      box-shadow: 5px 5px 0px #141A17;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .mag-box-hover:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0px #161616;
+      box-shadow: 7px 7px 0px #141A17;
     }
     .mag-btn {
-      border: 2px solid #161616;
-      box-shadow: 3px 3px 0px #161616;
+      border: 2px solid #141A17;
+      box-shadow: 3px 3px 0px #141A17;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .mag-btn:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #161616;
+      box-shadow: 4px 4px 0px #141A17;
     }
     .mag-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #161616;
+      box-shadow: 1px 1px 0px #141A17;
     }
 
-    /* Poster Typography Crisp Drop Shadow */
+    /* ポスター見出し用のくっきりドロップシャドウ */
     .poster-shadow {
-      text-shadow: 4px 4px 0 rgba(22, 22, 22, 0.92), 0 12px 32px rgba(0, 0, 0, 0.55);
+      text-shadow: 4px 4px 0 rgba(20, 26, 23, 0.92), 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* Hero Ken Burns Slow Zoom & Pan */
+    /* ヒーロー背景のゆったりとしたKen Burnsズーム */
     @keyframes kenBurns {
       0% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+      50% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
       100% { transform: scale(1) translate3d(0, 0, 0); }
     }
     .hero-kenburns {
@@ -102,31 +104,20 @@
       will-change: transform;
     }
 
-    /* Floating Emblem Gentle Bob */
-    @keyframes emblemFloat {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(-1deg); }
+    /* ヒーロー右下ロゴのやさしい浮遊アニメーション */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(0deg); }
     }
-    .emblem-float {
-      animation: emblemFloat 5s ease-in-out infinite;
-    }
-
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .logo-float {
+      animation: logoFloat 5s ease-in-out infinite;
     }
 
-    /* Smooth Accordion */
+    /* スムーズなアコーディオン開閉 */
     .accordion-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.28s ease;
     }
     .accordion-item.is-open .accordion-body {
       grid-template-rows: 1fr;
@@ -135,25 +126,45 @@
       overflow: hidden;
     }
     .accordion-plus {
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease;
     }
     .accordion-item.is-open .accordion-plus {
       transform: rotate(45deg);
     }
   </style>
+
+  <!-- 画像の読み込み失敗時に即座に呼び出されるため、ロゴ用フォールバック関数をhead内で先行定義 -->
+  <script>
+    window.showLogoSvgFallback = function (imgEl, svgId) {
+      if (!imgEl) return;
+      imgEl.onerror = null;
+      imgEl.classList.add('hidden');
+      const revealSvg = function () {
+        const svgEl = document.getElementById(svgId);
+        if (svgEl) {
+          svgEl.classList.remove('hidden');
+        }
+      };
+      if (document.getElementById(svgId)) {
+        revealSvg();
+      } else {
+        document.addEventListener('DOMContentLoaded', revealSvg, { once: true });
+      }
+    };
+  </script>
 </head>
 <body class="bg-paper text-ink paper-grain selection:bg-mustard selection:text-ink">
 
   <!-- =========================================================
-       INLINE SVG SYMBOLS:
-       1. Authentic SANARU MOTORS Guitar-Pick Emblem
-       2. Official LINE Speech Bubble Icon
-       3. Official Instagram Gradient App Icon
-       4. Official Sompo Japan "The Global Ring" Symbol
+       INLINE SVG SYMBOLS
+       1. SANARU MOTORS ギターピック型エンブレム（画像読込失敗時フォールバック用）
+       2. LINE 公式吹き出しアイコン
+       3. Instagram 公式ラジアルグラデーションアイコン
+       4. 損保ジャパン 公式「The Global Ring」シンボル
        ========================================================= -->
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
     <defs>
-      <!-- Official Instagram Radial Gradient -->
+      <!-- Instagram 公式ラジアルグラデーション -->
       <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
         <stop offset="0%" stop-color="#fdf497" />
         <stop offset="5%" stop-color="#fdf497" />
@@ -162,17 +173,17 @@
         <stop offset="90%" stop-color="#285AEB" />
       </radialGradient>
 
-      <!-- Official Sompo Japan Red Sphere Gradient -->
+      <!-- 損保ジャパン 赤球体グラデーション -->
       <radialGradient id="sompoSphereGrad" cx="38%" cy="32%" r="65%">
         <stop offset="0%" stop-color="#FF2436" />
         <stop offset="45%" stop-color="#E60012" />
         <stop offset="100%" stop-color="#B8000E" />
       </radialGradient>
 
-      <!-- Official Sompo Japan Platinum Silver Ring Gradients -->
+      <!-- 損保ジャパン プラチナシルバーリング -->
       <linearGradient id="sompoRingFront" x1="0%" y1="100%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#9CA3AF" />
-        <stop offset="35%" stop-color="#F3F4F6" />
+        <stop offset="35%" stop-color="#F9FAFB" />
         <stop offset="65%" stop-color="#E5E7EB" />
         <stop offset="100%" stop-color="#9CA3AF" />
       </linearGradient>
@@ -183,118 +194,99 @@
       </linearGradient>
     </defs>
 
-    <!-- 1. Authentic SANARU MOTORS Guitar-Pick Shield Emblem -->
+    <!-- 1. ギターピック型エンブレム（フォールバック専用） -->
     <symbol id="sanaru-guitar-pick-emblem" viewBox="0 0 240 250">
-      <!-- Outer Orange Guitar-Pick Shield with Double Black Border -->
       <path d="M120 10 C186 10 228 30 230 78 C232 144 172 216 120 242 C68 216 8 144 10 78 C12 30 54 10 120 10 Z"
-            fill="#F28C28" stroke="#161616" stroke-width="7.5" stroke-linejoin="round" />
+            fill="#F28C28" stroke="#141A17" stroke-width="7.5" stroke-linejoin="round" />
       <path d="M120 21 C179 21 217 38 219 80 C221 139 167 204 120 229 C73 204 19 139 21 80 C23 38 61 21 120 21 Z"
-            fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" />
-
-      <!-- Top Text: SANARU • MT -->
-      <text x="120" y="64" text-anchor="middle" fill="#161616"
+            fill="none" stroke="#141A17" stroke-width="2.5" stroke-linejoin="round" />
+      <text x="120" y="64" text-anchor="middle" fill="#141A17"
             font-family="'Oswald', sans-serif" font-weight="700" font-size="30" letter-spacing="1.5">
         SANARU • MT
       </text>
-
-      <!-- Left Text: SAFETY -->
-      <text x="58" y="96" text-anchor="middle" fill="#161616"
-            font-family="'Space Mono', monospace" font-weight="700" font-size="13" letter-spacing="0.5">
+      <text x="58" y="96" text-anchor="middle" fill="#141A17"
+            font-family="'Space Mono', monospace" font-weight="700" font-size="13">
         SAFETY
       </text>
-
-      <!-- Right Text: DRIVE -->
-      <text x="184" y="142" text-anchor="middle" fill="#161616"
-            font-family="'Space Mono', monospace" font-weight="700" font-size="13.5" letter-spacing="0.5">
+      <text x="184" y="142" text-anchor="middle" fill="#141A17"
+            font-family="'Space Mono', monospace" font-weight="700" font-size="13.5">
         DRIVE
       </text>
-
-      <!-- Center Diagonal White Wrench with Crisp Black Shadow -->
       <g transform="translate(122, 125) rotate(-32)" opacity="0.95">
-        <rect x="-46" y="-8.5" width="92" height="17" rx="4" fill="#161616" />
-        <path d="M-44 -18 C-60 -18 -71 -10 -71 0 C-71 10 -60 18 -44 18 C-36 18 -31 14 -28 8.5 L-48 8.5 L-54 0 L-48 -8.5 L-28 -8.5 C-31 -14 -36 -18 -44 -18 Z" fill="#161616" />
-        <circle cx="49" cy="0" r="16" fill="#161616" />
+        <rect x="-46" y="-8.5" width="92" height="17" rx="4" fill="#141A17" />
+        <path d="M-44 -18 C-60 -18 -71 -10 -71 0 C-71 10 -60 18 -44 18 C-36 18 -31 14 -28 8.5 L-48 8.5 L-54 0 L-48 -8.5 L-28 -8.5 C-31 -14 -36 -18 -44 -18 Z" fill="#141A17" />
+        <circle cx="49" cy="0" r="16" fill="#141A17" />
       </g>
       <g transform="translate(119, 121) rotate(-32)">
-        <rect x="-46" y="-8.5" width="92" height="17" rx="4" fill="#FFFFFF" stroke="#161616" stroke-width="4" />
+        <rect x="-46" y="-8.5" width="92" height="17" rx="4" fill="#FFFFFF" stroke="#141A17" stroke-width="4" />
         <path d="M-44 -18 C-60 -18 -71 -10 -71 0 C-71 10 -60 18 -44 18 C-36 18 -31 14 -28 8.5 L-48 8.5 L-54 0 L-48 -8.5 L-28 -8.5 C-31 -14 -36 -18 -44 -18 Z"
-              fill="#FFFFFF" stroke="#161616" stroke-width="4" stroke-linejoin="round" />
-        <circle cx="49" cy="0" r="16" fill="#FFFFFF" stroke="#161616" stroke-width="4" />
-        <polygon points="49,-7 55,-3.5 55,3.5 49,7 43,3.5 43,-3.5" fill="#161616" />
-        <circle cx="-12" cy="0" r="2.2" fill="#161616" />
-        <circle cx="0" cy="0" r="2.2" fill="#161616" />
-        <circle cx="12" cy="0" r="2.2" fill="#161616" />
+              fill="#FFFFFF" stroke="#141A17" stroke-width="4" stroke-linejoin="round" />
+        <circle cx="49" cy="0" r="16" fill="#FFFFFF" stroke="#141A17" stroke-width="4" />
+        <polygon points="49,-7 55,-3.5 55,3.5 49,7 43,3.5 43,-3.5" fill="#141A17" />
+        <circle cx="-12" cy="0" r="2.2" fill="#141A17" />
+        <circle cx="0" cy="0" r="2.2" fill="#141A17" />
+        <circle cx="12" cy="0" r="2.2" fill="#141A17" />
       </g>
-
-      <!-- Bottom Text: SINCE 1976 -->
-      <text x="120" y="185" text-anchor="middle" fill="#161616"
+      <text x="120" y="185" text-anchor="middle" fill="#141A17"
             font-family="'Space Mono', monospace" font-weight="700" font-size="13" letter-spacing="2">
         SINCE
       </text>
-      <text x="120" y="212" text-anchor="middle" fill="#161616"
+      <text x="120" y="212" text-anchor="middle" fill="#141A17"
             font-family="'Oswald', sans-serif" font-weight="700" font-size="29" letter-spacing="2">
         1976
       </text>
     </symbol>
 
-    <!-- 2. Official LINE Speech Bubble with "LINE" Text -->
+    <!-- 2. LINE 公式アイコン -->
     <symbol id="line-official-icon" viewBox="0 0 24 24">
       <path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
     </symbol>
 
-    <!-- 3. Official Instagram App Icon (Exact Radial Gradient + White Camera) -->
+    <!-- 3. Instagram 公式アイコン -->
     <symbol id="instagram-official-icon" viewBox="0 0 100 100">
       <rect x="0" y="0" width="100" height="100" rx="24" fill="url(#igGrad)" />
-      <!-- White Rounded Camera Frame -->
       <rect x="19" y="19" width="62" height="62" rx="17" fill="none" stroke="#FFFFFF" stroke-width="7.5" />
-      <!-- Center Lens Circle -->
       <circle cx="50" cy="50" r="17" fill="none" stroke="#FFFFFF" stroke-width="7.5" />
-      <!-- Top-Right Flash Dot -->
       <circle cx="72" cy="28" r="4.5" fill="#FFFFFF" />
     </symbol>
 
-    <!-- 4. Official Sompo Japan "The Global Ring" Symbol -->
+    <!-- 4. 損保ジャパン 公式「The Global Ring」 -->
     <symbol id="sompo-global-ring" viewBox="0 0 100 100">
-      <!-- Back Arc of Platinum Silver Ring (behind the red sphere) -->
       <path d="M 14 70 C 4 50, 26 16, 62 14 C 82 13, 94 22, 88 35"
             fill="none" stroke="url(#sompoRingBack)" stroke-width="7.5" stroke-linecap="round" opacity="0.82" />
-      <!-- Vibrant Red Sphere -->
       <circle cx="50" cy="50" r="32" fill="url(#sompoSphereGrad)" />
-      <!-- Subtle Specular Highlight on Sphere -->
       <ellipse cx="41" cy="36" rx="11" ry="7" transform="rotate(-25 41 36)" fill="#FFFFFF" opacity="0.16" />
-      <!-- Front Arc of Platinum Silver Ring (sweeping diagonally bottom-left to top-right in front of sphere) -->
       <path d="M 14 70 C 26 84, 62 76, 82 54 C 91 44, 93 38, 88 35"
             fill="none" stroke="url(#sompoRingFront)" stroke-width="9" stroke-linecap="round" />
-      <!-- Thin Metallic Edge Highlight on Front Arc -->
       <path d="M 17 71 C 30 82, 62 74, 81 53"
             fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
     </symbol>
   </svg>
 
   <!-- =========================================================
-       HEADER (FIXED)
+       1. HEADER (STICKY TOP-0 + TICKER BAR)
        ========================================================= -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-md border-b-2 border-ink">
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Left: Guitar-Pick Logo + Brand Title -->
+      <!-- Left: 会社ロゴ + ブランド名 -->
       <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">
+        <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
           <img src="./ロゴ_透過.png"
                alt="SANARU MOTORS ロゴ"
                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-               onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-header-fallback')" />
-          <svg id="svg-logo-header-fallback" class="hidden w-11 h-11 sm:w-12 sm:h-12 drop-shadow-[2px_2px_0_#161616]" aria-label="SANARU MOTORS エンブレム">
+               onerror="showLogoSvgFallback(this, 'svg-logo-header')" />
+          <svg id="svg-logo-header" class="hidden w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[2px_2px_0_#141A17]" aria-label="SANARU MOTORS エンブレム">
             <use href="#sanaru-guitar-pick-emblem"></use>
           </svg>
         </div>
         <div class="leading-none">
-          <span class="block font-poster text-2xl sm:text-3xl font-bold tracking-wider text-ink">SANARU MOTORS</span>
+          <span class="block font-oswald text-2xl sm:text-3xl font-bold tracking-wider text-ink">SANARU MOTORS</span>
           <span class="block font-mono text-[10px] font-bold text-sunset tracking-widest mt-0.5">EST. 1976 HAMAMATSU</span>
         </div>
       </a>
 
-      <!-- Center: Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 font-poster text-base font-semibold tracking-wider text-ink" aria-label="メインナビゲーション">
+      <!-- Center: デスクトップナビゲーション -->
+      <nav class="hidden lg:flex items-center gap-1 font-oswald text-base font-semibold tracking-wider text-ink" aria-label="メインナビゲーション">
         <a href="#news" class="px-2.5 py-1 rounded hover:bg-mustard/50 transition-colors">NEWS</a>
         <a href="#philosophy" class="px-2.5 py-1 rounded hover:bg-mustard/50 transition-colors">PHILOSOPHY</a>
         <a href="#giworks" class="px-2.5 py-1 rounded hover:bg-mustard/50 transition-colors">GIWORKS</a>
@@ -304,7 +296,7 @@
         <a href="#documents" class="px-2.5 py-1 rounded hover:bg-mustard/50 transition-colors">DOCUMENTS</a>
       </nav>
 
-      <!-- Right: Official LINE CTA + Mobile Menu Button -->
+      <!-- Right: LINE相談ボタン + モバイルメニューボタン -->
       <div class="flex items-center gap-2.5">
         <a href="https://page.line.me/qmk7487u?openQrModal=true" target="_blank" rel="noopener noreferrer"
            class="mag-btn bg-linegreen text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg font-sans font-bold text-xs sm:text-sm flex items-center gap-2">
@@ -321,7 +313,15 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- ヘッダー直下の細いティッカー帯 -->
+    <div class="bg-ink text-paper py-1.5 px-4 border-t border-paper/15">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-xs tracking-widest">
+        <span>SHIZUOKA HAMAMATSU / EST. 1976</span>
+        <span class="text-mustard font-bold">GIWORKS &amp; ちょいCam 正規販売店</span>
+      </div>
+    </div>
+
+    <!-- モバイルナビゲーションドロワー -->
     <div id="mobile-menu" class="hidden lg:hidden bg-paperdark border-t-2 border-ink px-4 py-4 space-y-2 font-sans text-sm font-bold">
       <a href="#news" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 bg-paper border-2 border-ink rounded-lg">NEWS / 新着情報・休業日</a>
       <a href="#philosophy" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 bg-paper border-2 border-ink rounded-lg">01 / PHILOSOPHY</a>
@@ -333,78 +333,85 @@
     </div>
   </header>
 
-  <main id="top" class="pt-16 sm:pt-20">
+  <main id="top">
 
     <!-- =========================================================
-         HERO: POSTER / CUTOUT FULL-BLEED FIRST VIEW
+         2. HERO SECTION (ポスター・切り抜き系フルブリード)
          ========================================================= -->
-    <section class="relative min-h-[90vh] w-full overflow-hidden border-b-2 border-ink bg-forest flex flex-col justify-between">
-      <!-- Full-Bleed Ken Burns Background Photography (2 Scenes) -->
+    <section class="relative min-h-[84vh] w-full overflow-hidden border-b-2 border-ink bg-forest flex flex-col justify-between">
+      <!-- 2シーン自動切替＋Ken Burnsズーム背景 -->
       <div class="absolute inset-0 z-0 overflow-hidden">
-        <!-- Scene 01: ROOFTOP TENT -->
+        <!-- Scene 01 -->
         <img src="./IMG_5674.jpeg"
              alt="青空の下でルーフテントを展開したカスタムジムニー"
              class="hero-slide hero-kenburns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
-             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1800&q=85';" />
-        <!-- Scene 02: AUTUMN TRAIL -->
+             onerror="this.onerror=null; this.src='https://placehold.co/1600x1000/133224/FAF6EE?text=SANARU+MOTORS+ROOFTOP+TENT';" />
+        <!-- Scene 02 -->
         <img src="./IMG_6788.jpeg"
              alt="紅葉の山道を走るカスタムジムニー"
              class="hero-slide hero-kenburns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
-             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=1800&q=85';" />
+             onerror="this.onerror=null; this.src='https://placehold.co/1600x1000/141A17/D9A02E?text=SANARU+MOTORS+AUTUMN+TRAIL';" />
 
-        <!-- High-Contrast Poster Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-forest/40 to-ink/50"></div>
+        <!-- コントラスト確保用グラデーションオーバーレイ -->
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-forest/35 to-ink/45"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/25 to-transparent"></div>
       </div>
 
-      <!-- Top Magazine Issue Bar -->
-      <div class="relative z-10 bg-ink/85 backdrop-blur-sm text-paper py-2 px-4 border-b-2 border-paper/20">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-xs tracking-widest">
-          <span>SHIZUOKA HAMAMATSU / EST. 1976</span>
-          <span class="text-mustard font-bold">GIWORKS &amp; ちょいCam 正規販売店</span>
-        </div>
-      </div>
-
-      <!-- Main Poster Typography & Guitar-Pick Emblem -->
-      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1 flex flex-col justify-center">
+      <!-- メインポスター・タイポグラフィ＆右下会社ロゴ -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex-1 flex flex-col justify-center">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <!-- Left: Giant Poster English + Dual Japanese Main Copy -->
+          <!-- Left: 極太タイトル＋ダブルメインコピー＋CTAボタン -->
           <div class="lg:col-span-9 space-y-4">
+            <span class="inline-block bg-sunset text-paper border-2 border-ink px-3 py-1 rounded font-mono text-xs font-bold tracking-widest shadow-[3px_3px_0_#141A17]">
+              SHIZUOKA HAMAMATSU / EST. 1976
+            </span>
+
             <div class="select-none">
-              <span class="inline-block bg-sunset text-paper border-2 border-ink px-3 py-1 rounded font-mono text-xs font-bold tracking-widest shadow-[3px_3px_0_#161616] mb-3">
-                SHIZUOKA HAMAMATSU / EST. 1976
-              </span>
-              <div class="font-poster font-bold text-6xl sm:text-8xl lg:text-[7.2rem] leading-[0.88] tracking-wide text-paper poster-shadow">
+              <div class="font-poster text-6xl sm:text-8xl lg:text-[7.5rem] leading-[0.86] tracking-wider text-paper poster-shadow">
                 SANARU MOTORS
               </div>
-              <div class="font-poster font-bold text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-wider text-sunset poster-shadow mt-1">
+              <div class="font-poster text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-wider text-sunset poster-shadow mt-1">
                 BEYOND THE ROAD.
               </div>
             </div>
 
-            <!-- Dual Japanese Main Copy -->
-            <div class="pt-3 sm:pt-5 space-y-3.5">
+            <!-- ダブルメインコピー -->
+            <div class="pt-2 sm:pt-4 space-y-3.5">
               <h1 class="font-sans font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-paper poster-shadow leading-tight">
                 楽しいを探そう。
               </h1>
 
-              <div class="inline-flex items-center gap-3 bg-mustard text-ink border-2 border-ink px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-[5px_5px_0_#161616]">
+              <div class="inline-flex items-center gap-3 bg-mustard text-ink border-2 border-ink px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-[5px_5px_0_#141A17]">
                 <span class="w-3 h-3 rounded-full bg-sunset border-2 border-ink shrink-0"></span>
                 <p class="font-sans font-black text-lg sm:text-2xl lg:text-3xl tracking-wide">
                   整備士が、遊びを設計する。
                 </p>
               </div>
             </div>
+
+            <!-- アクションボタン -->
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+              <a href="#giworks"
+                 class="mag-btn bg-sunset text-paper px-5 sm:px-6 py-3 rounded-xl font-sans font-bold text-sm inline-flex items-center gap-2">
+                <span>GIWORKSを見る</span>
+                <span class="font-mono">↓</span>
+              </a>
+              <a href="#choicam"
+                 class="mag-btn bg-paper text-ink hover:bg-mustard px-5 sm:px-6 py-3 rounded-xl font-sans font-bold text-sm inline-flex items-center gap-2 transition-colors">
+                <span>ちょいCamを見る</span>
+                <span class="font-mono">↓</span>
+              </a>
+            </div>
           </div>
 
-          <!-- Right: Floating Guitar-Pick Emblem -->
-          <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-start gap-4">
-            <div class="emblem-float relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">
+          <!-- Right: 印象的なサイズの会社ロゴ（PC約150px・スマホ約100px） -->
+          <div class="lg:col-span-3 flex lg:justify-end items-end">
+            <div class="logo-float w-[104px] h-[104px] sm:w-[152px] sm:h-[152px] flex items-center justify-center">
               <img src="./ロゴ_透過.png"
-                   alt="SANARU MOTORS エンブレム"
-                   class="w-full h-full object-contain drop-shadow-[5px_5px_0_#161616]"
-                   onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-hero-fallback')" />
-              <svg id="svg-logo-hero-fallback" class="hidden w-full h-full drop-shadow-[5px_5px_0_#161616]" aria-label="SANARU MOTORS ギターピックエンブレム">
+                   alt="SANARU MOTORS 公式ロゴ"
+                   class="w-full h-full object-contain drop-shadow-[5px_5px_0_#141A17]"
+                   onerror="showLogoSvgFallback(this, 'svg-logo-hero')" />
+              <svg id="svg-logo-hero" class="hidden w-full h-full drop-shadow-[5px_5px_0_#141A17]" aria-label="SANARU MOTORS ギターピックエンブレム">
                 <use href="#sanaru-guitar-pick-emblem"></use>
               </svg>
             </div>
@@ -412,34 +419,34 @@
         </div>
       </div>
 
-      <!-- Bottom Hero Controls: 2-Scene Switcher -->
+      <!-- 下部：2シーン切替ボタン -->
       <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" id="btn-scene-0" onclick="switchHeroScene(0)"
                   class="mag-btn px-4 py-2 rounded-lg font-mono text-xs font-bold bg-sunset text-paper">
-            01 ROOFTOP TENT
+            01 / ROOFTOP TENT
           </button>
           <button type="button" id="btn-scene-1" onclick="switchHeroScene(1)"
                   class="mag-btn px-4 py-2 rounded-lg font-mono text-xs font-bold bg-paper text-ink hover:bg-paperdark">
-            02 AUTUMN TRAIL
+            02 / AUTUMN TRAIL
           </button>
         </div>
 
-        <div class="bg-paper/95 border-2 border-ink px-4 py-1.5 rounded-lg shadow-[3px_3px_0_#161616] font-mono text-xs font-bold text-ink">
+        <div class="bg-paper/95 border-2 border-ink px-4 py-1.5 rounded-lg shadow-[3px_3px_0_#141A17] font-mono text-xs font-bold text-ink">
           <span id="hero-caption-text">SCENE 01 // GIWORKS ルーフトップテント仕様</span>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         NEWS & HOLIDAYS (IMMEDIATELY BELOW HERO)
+         3. NEWS & HOLIDAYS (GoogleスプレッドシートCSV自動連携対応)
          ========================================================= -->
     <section id="news" class="bg-paperdark border-b-2 border-ink py-8 sm:py-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mag-box bg-paper rounded-2xl p-5 sm:p-7">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b-2 border-ink/15">
             <div class="flex items-center gap-3">
-              <span class="bg-sunset text-paper border-2 border-ink px-3 py-0.5 rounded-md font-poster font-bold text-lg tracking-wider">
+              <span class="bg-sunset text-paper border-2 border-ink px-3 py-0.5 rounded-md font-oswald font-bold text-lg tracking-wider">
                 NEWS
               </span>
               <h2 class="font-sans font-black text-lg sm:text-xl text-ink">
@@ -451,83 +458,110 @@
             </span>
           </div>
 
+          <!-- JS未実行時でも空にならないよう初期HTMLを配置しつつ、JSで最新化 -->
           <ul id="news-list" class="divide-y-2 divide-dashed divide-ink/15">
-            <!-- Populated dynamically via JS (Google Sheets CSV or Sample Fallback) -->
+            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <div class="flex items-center gap-2.5 shrink-0">
+                <time class="font-mono text-xs font-bold text-ink/70">2026.12.15</time>
+                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-sunset text-paper">休業日</span>
+              </div>
+              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
+                年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。
+              </p>
+            </li>
+            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <div class="flex items-center gap-2.5 shrink-0">
+                <time class="font-mono text-xs font-bold text-ink/70">2026.12.01</time>
+                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-forest text-mustard">お知らせ</span>
+              </div>
+              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
+                GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」店頭展示中です！お気軽に見学にお越しください。
+              </p>
+            </li>
+            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <div class="flex items-center gap-2.5 shrink-0">
+                <time class="font-mono text-xs font-bold text-ink/70">2026.11.20</time>
+                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-mustard text-ink">イベント</span>
+              </div>
+              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
+                冬のアウトドア・車中泊カスタム相談会を受付中。LINEから24時間いつでもご予約いただけます。
+              </p>
+            </li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         01 / PHILOSOPHY (OUR ROOTS - SINGLE DEDICATED SECTION)
+         4. 01 / PHILOSOPHY (方眼グリッド背景・店内写真2枚)
          ========================================================= -->
     <section id="philosophy" class="py-16 sm:py-24 border-b-2 border-ink graph-grid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
           <div>
             <span class="font-mono text-xs font-bold text-sunset tracking-widest block mb-1">FEATURE 01 // OUR ROOTS</span>
-            <h2 class="font-poster font-bold text-5xl sm:text-6xl tracking-wide text-ink leading-none">01 / PHILOSOPHY</h2>
+            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-ink leading-none">01 / PHILOSOPHY</h2>
           </div>
           <span class="font-sans font-bold text-sm sm:text-base text-forest">1976年（昭和51年）創業・浜松市佐鳴台</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left: Philosophy Story -->
-          <div class="lg:col-span-6 reveal space-y-6">
+          <!-- Left: 創業ストーリー -->
+          <div class="lg:col-span-6 space-y-6">
             <h3 class="font-sans font-black text-2xl sm:text-3xl leading-snug text-ink">
-              車を直すだけの場所じゃない。<br />
-              <span class="bg-mustard/70 px-2 py-0.5 rounded">家族や仲間と遊ぶ“秘密基地”</span>をつくる整備工場。
+              確かな整備技術 × 外遊びのワクワク感。<br />
+              <span class="bg-mustard/75 px-2 py-0.5 rounded">人生を楽しむ“秘密基地”</span>をつくる整備工場。
             </h3>
 
             <div class="space-y-4 font-sans text-sm sm:text-base text-ink/85 leading-relaxed">
               <p>
-                1976年（昭和51年）の創業以来、地元・浜松市佐鳴台で地域のカーライフを支え続けてきた有限会社サナルモータース。スズキ副代理店としての確かな実績と、国土交通省指定の民間車検工場を完備し、国家資格整備士が一台一台と誠実に向き合っています。
+                1976年（昭和51年）の創業以来、地元・浜松市佐鳴台で地域のカーライフを支え続けてきた有限会社サナルモータース。スズキ副代理店としての実績と民間車検工場を完備し、国家資格整備士が一台一台と誠実に向き合っています。
               </p>
               <p>
-                車の構造や安全基準を知り尽くした整備士だからこそ、GIWORKSルーフテントや軽キャンパー「ちょいCam」などのアウトドアカスタムも、車検適合・安心施工でお任せいただけます。「楽しいを探そう。」を合言葉に、日常から週末の冒険まで伴走します。
+                車の構造や安全基準を知り尽くした整備士だからこそ、GIWORKSルーフトップテントや軽キャンパー「ちょいCam」などのアウトドアカスタムも、車検適合・安心施工でお任せいただけます。「楽しいを探そう。」を合言葉に、日常の安全から週末の冒険まで伴走します。
               </p>
             </div>
 
             <div class="grid grid-cols-3 gap-3 pt-2">
               <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
                 <span class="block font-mono text-[10px] text-ink/65">創業</span>
-                <span class="block font-poster font-bold text-3xl text-ink mt-0.5">1976</span>
+                <span class="block font-poster text-3xl text-ink mt-0.5">1976</span>
               </div>
               <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
                 <span class="block font-mono text-[10px] text-ink/65">スズキ副代理店</span>
-                <span class="block font-sans font-black text-base sm:text-lg text-forest mt-1.5">民間車検完備</span>
+                <span class="block font-sans font-black text-sm sm:text-base text-forest mt-1.5">民間車検完備</span>
               </div>
               <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
                 <span class="block font-mono text-[10px] text-ink/65">アウトドア</span>
-                <span class="block font-sans font-black text-base sm:text-lg text-sunset mt-1.5">カスタム施工</span>
+                <span class="block font-sans font-black text-sm sm:text-base text-sunset mt-1.5">カスタム施工</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Magazine Spread 2-Photo Layout (Interior + Overlapping Sign Close-up) -->
-          <div class="lg:col-span-6 reveal relative pb-10 sm:pb-12">
+          <!-- Right: 店内写真2枚（マガジン見開き風レイアウト） -->
+          <div class="lg:col-span-6 relative pb-12 sm:pb-14">
             <div class="mag-box mag-box-hover rounded-2xl overflow-hidden bg-forest p-2.5">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-paperdark">
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-paperdark border border-ink/30">
                 <img src="./JPEG画像(3).jpeg"
                      alt="青空天井と丸太の柱があるサナルモータース店内吹き抜け"
                      class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80';" />
+                     onerror="this.onerror=null; this.src='https://placehold.co/1200x900/133224/FAF6EE?text=SANARU+MOTORS+INTERIOR';" />
               </div>
               <div class="pt-3 pb-1 px-2 flex items-center justify-between text-paper font-mono text-[11px]">
-                <span>SANARU MOTORS // SANARUDAI</span>
+                <span>SANARU MOTORS // SHOWROOM</span>
                 <span class="text-mustard font-bold">SINCE 1976</span>
               </div>
             </div>
 
-            <!-- Overlapping Sub Photo: Wooden Wall Sign Close-up -->
-            <div class="absolute -bottom-1 right-2 sm:right-5 w-40 sm:w-52 bg-paper border-2 border-ink rounded-xl p-1.5 pb-3 shadow-[6px_6px_0_#161616] rotate-3 hover:rotate-0 transition-transform duration-300 z-10">
+            <!-- 重なりサブ写真：木壁のSANARU・MT看板アップ -->
+            <div class="absolute bottom-0 right-2 sm:right-5 w-44 sm:w-56 bg-paper border-2 border-ink rounded-xl p-1.5 pb-3 shadow-[6px_6px_0_#141A17] rotate-2 hover:rotate-0 transition-transform duration-300 z-10">
               <div class="aspect-[4/3] rounded-lg overflow-hidden border border-ink/30 bg-paperdark">
                 <img src="./JPEG画像 (1).jpeg"
                      alt="丸太壁に掛かったSANARU・MTオレンジ看板アップ"
                      class="w-full h-full object-cover object-center"
-                     onerror="handleImageFallback(this, './sanaru-sign-closeup.jpeg', 'https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80')" />
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/E85D1A/141A17?text=SANARU+MT+SIGN';" />
               </div>
-              <p class="mt-1.5 text-center font-mono text-[9px] sm:text-[10px] font-bold text-ink tracking-wider">
+              <p class="mt-1.5 text-center font-mono text-[10px] font-bold text-ink tracking-wider">
                 ORIGINAL SIGN // 1976
               </p>
             </div>
@@ -537,20 +571,20 @@
     </section>
 
     <!-- =========================================================
-         02 / GIWORKS (OFFICIAL DEALER - FOREST GREEN SPREAD)
+         5. 02 / GIWORKS (正規販売店・フォレストグリーン特集)
          ========================================================= -->
     <section id="giworks" class="py-16 sm:py-24 border-b-2 border-ink bg-forest text-paper">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-12 border-b-2 border-paper/25">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-12 border-b-2 border-paper/25">
           <div>
             <span class="inline-block bg-sunset text-paper px-3 py-1 rounded font-mono text-xs font-bold tracking-widest mb-2">
               FEATURE 02 // OFFICIAL DEALER
             </span>
-            <h2 class="font-poster font-bold text-5xl sm:text-6xl tracking-wide text-paper leading-none">02 / GIWORKS</h2>
+            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-paper leading-none">02 / GIWORKS</h2>
           </div>
           <div class="max-w-md space-y-3">
             <p class="font-sans text-xs sm:text-sm text-paper/85 leading-relaxed">
-              高耐久ハードシェル・ルーフトップテントをはじめとするオーバーランドギア「GIWORKS」正規代理店。各モデルの詳細・施工事例は公式ページにてご覧いただけます。
+              高耐久ハードシェル・ルーフトップテントをはじめとするオーバーランドギア「GIWORKS」正規販売店。デモカー展示＆安心の整備士施工でお届けします。
             </p>
             <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 bg-mustard text-ink border-2 border-ink px-4 py-2.5 rounded-xl font-sans font-bold text-xs shadow-[3px_3px_0_#FAF6EE] hover:-translate-y-0.5 transition-transform">
@@ -562,54 +596,68 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <!-- Model 1: GI-A1.3 -->
-          <article class="reveal group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink">
+          <article class="group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink cursor-pointer"
+                 onclick="openProductModal('gi-a13')">
               <img src="./グレー オレンジ モダン セール Instagram投稿 (8).png"
-                   alt="GIWORKS GI-A1.3 ルーフトップテント 新型"
+                   alt="GIWORKS GI-A1.3 ルーフトップテント"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="handleImageFallback(this, './グレー オレンジ モダン セール Instagram投稿 (2).png', 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1200&q=80')" />
+                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.3';" />
               <span class="absolute top-3 left-3 bg-sunset text-paper border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 HARD SHELL TENT
               </span>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <h3 class="font-poster font-bold text-4xl text-ink group-hover:text-sunset transition-colors">GI-A1.3</h3>
+                <h3 class="font-oswald font-bold text-3xl sm:text-4xl text-ink group-hover:text-sunset transition-colors">GI-A1.3</h3>
                 <p class="font-sans text-sm text-ink/85 mt-1.5 leading-relaxed">
                   ハードシェル最薄クラス14cm、設営約1分、大人2名対応。ジムニー専用マウントにも対応する新型フラッグシップモデル。
                 </p>
               </div>
-              <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
-                 class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
-                <span>施工事例・公式詳細を見る</span>
-                <span class="font-mono text-base">↗</span>
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="openProductModal('gi-a13')"
+                        class="mag-btn bg-paperdark text-ink hover:bg-mustard px-4 py-3 rounded-xl font-sans text-xs font-bold transition-colors">
+                  写真を拡大・詳細を見る
+                </button>
+                <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
+                   class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-center gap-1.5 font-sans text-xs font-bold transition-colors">
+                  <span>施工事例・公式詳細</span>
+                  <span class="font-mono">↗</span>
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- Model 2: GI-A1.28 -->
-          <article class="reveal group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink">
+          <article class="group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink cursor-pointer"
+                 onclick="openProductModal('gi-a128')">
               <img src="./グレー オレンジ モダン セール Instagram投稿 (6).png"
                    alt="GIWORKS GI-A1.28 ルーフトップテント＆オーニング"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="handleImageFallback(this, './グレー オレンジ モダン セール Instagram投稿 (5).png', 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80')" />
+                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.28';" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 AWNING &amp; TENT
               </span>
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <h3 class="font-poster font-bold text-4xl text-ink group-hover:text-sunset transition-colors">GI-A1.28</h3>
+                <h3 class="font-oswald font-bold text-3xl sm:text-4xl text-ink group-hover:text-sunset transition-colors">GI-A1.28</h3>
                 <p class="font-sans text-sm text-ink/85 mt-1.5 leading-relaxed">
                   高純度アルミ合金シェルの軽量タフ設計。270度サイドオーニング展開にも対応し、街乗りとフィールドを自在に繋ぎます。
                 </p>
               </div>
-              <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
-                 class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
-                <span>施工事例・公式詳細を見る</span>
-                <span class="font-mono text-base">↗</span>
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="openProductModal('gi-a128')"
+                        class="mag-btn bg-paperdark text-ink hover:bg-mustard px-4 py-3 rounded-xl font-sans text-xs font-bold transition-colors">
+                  写真を拡大・詳細を見る
+                </button>
+                <a href="https://www.giwork-s.com/" target="_blank" rel="noopener noreferrer"
+                   class="mag-btn bg-forest text-paper hover:bg-sunset px-4 py-3 rounded-xl flex items-center justify-center gap-1.5 font-sans text-xs font-bold transition-colors">
+                  <span>施工事例・公式詳細</span>
+                  <span class="font-mono">↗</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -617,11 +665,11 @@
     </section>
 
     <!-- =========================================================
-         03 / ちょいCam (OFFICIAL KEI CAMPER DEALER)
+         6. 03 / ちょいCam (軽キャンパー正規販売店)
          ========================================================= -->
     <section id="choicam" class="py-16 sm:py-24 border-b-2 border-ink bg-paper">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-12 border-b-2 border-ink">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-12 border-b-2 border-ink">
           <div>
             <span class="inline-block bg-mustard text-ink border-2 border-ink px-3 py-1 rounded font-mono text-xs font-bold tracking-widest mb-2">
               FEATURE 03 // KEI CAMPERVAN DEALER
@@ -630,7 +678,7 @@
           </div>
           <div class="max-w-md space-y-3">
             <p class="font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
-              普段使いの軽自動車が、そのまま快適な車中泊ベースに変わる軽キャンパー「ちょいCam」正規販売店。各モデルの詳細・施工事例は公式ページにてご覧いただけます。
+              普段使いの軽自動車が、そのまま快適な車中泊ベースに変わる軽キャンパー「ちょいCam」正規販売店。家具職人の丁寧な仕上げをご体感ください。
             </p>
             <a href="https://choi-cam.com/" target="_blank" rel="noopener noreferrer"
                class="mag-btn inline-flex items-center gap-2 bg-forest text-paper hover:bg-sunset px-4 py-2.5 rounded-xl font-sans font-bold text-xs transition-colors">
@@ -642,12 +690,13 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <!-- Model 1: ちょいCam 豊 -->
-          <article class="reveal group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
-            <div class="relative aspect-[4/5] overflow-hidden bg-[#2A0E2E] border-b-2 border-ink">
+          <article class="group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#2A0E2E] border-b-2 border-ink cursor-pointer"
+                 onclick="openProductModal('choicam-yutaka')">
               <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (4).png"
                    alt="ちょいCam 豊（ゆたか）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="handleImageFallback(this, './choicam-yutaka.jpg', 'https://images.unsplash.com/photo-1527786356703-4b100091cd2c?auto=format&fit=crop&w=1200&q=80')" />
+                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/2A0E2E/FAF6EE?text=choiCam+YUTAKA';" />
               <span class="absolute top-3 left-3 bg-forest text-paper border-2 border-paper px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 最上位フル装備モデル
               </span>
@@ -655,28 +704,35 @@
             <div class="p-6 flex-1 flex flex-col justify-between gap-4 bg-paper">
               <div>
                 <div class="flex items-baseline gap-2.5">
-                  <h3 class="font-sans font-black text-3xl text-ink group-hover:text-sunset transition-colors">ちょいCam 豊</h3>
+                  <h3 class="font-sans font-black text-2xl sm:text-3xl text-ink group-hover:text-sunset transition-colors">ちょいCam 豊（ゆたか）</h3>
                   <span class="font-mono text-xs font-bold text-ink/60">YUTAKA</span>
                 </div>
                 <p class="font-sans text-sm text-ink/85 mt-2 leading-relaxed">
                   三河の家具職人が手掛けた最上位フル装備モデル。大容量収納キャビネット＆テーブル＆全面フラットベッドで快適な旅を叶えます。
                 </p>
               </div>
-              <a href="https://choi-cam.com/lineup/yutaka/" target="_blank" rel="noopener noreferrer"
-                 class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
-                <span>施工事例・公式詳細を見る</span>
-                <span class="font-mono text-base">↗</span>
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="openProductModal('choicam-yutaka')"
+                        class="mag-btn bg-paperdark text-ink hover:bg-mustard px-4 py-3 rounded-xl font-sans text-xs font-bold transition-colors">
+                  写真を拡大・詳細を見る
+                </button>
+                <a href="https://choi-cam.com/lineup/yutaka/" target="_blank" rel="noopener noreferrer"
+                   class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-center gap-1.5 font-sans text-xs font-bold transition-colors">
+                  <span>施工事例・公式詳細</span>
+                  <span class="font-mono">↗</span>
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- Model 2: ちょいCam 歩 -->
-          <article class="reveal group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
-            <div class="relative aspect-[4/5] overflow-hidden bg-[#6E45E2] border-b-2 border-ink">
+          <article class="group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] overflow-hidden bg-[#6E45E2] border-b-2 border-ink cursor-pointer"
+                 onclick="openProductModal('choicam-ayumu')">
               <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (3).png"
                    alt="ちょいCam 歩（あゆみ）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="handleImageFallback(this, './choicam-ayumu.jpg', 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=80')" />
+                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/6E45E2/FAF6EE?text=choiCam+AYUMU';" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 シンプル＆広々空間
               </span>
@@ -684,18 +740,24 @@
             <div class="p-6 flex-1 flex flex-col justify-between gap-4 bg-paper">
               <div>
                 <div class="flex items-baseline gap-2.5">
-                  <h3 class="font-sans font-black text-3xl text-ink group-hover:text-sunset transition-colors">ちょいCam 歩</h3>
+                  <h3 class="font-sans font-black text-2xl sm:text-3xl text-ink group-hover:text-sunset transition-colors">ちょいCam 歩（あゆみ）</h3>
                   <span class="font-mono text-xs font-bold text-ink/60">AYUMU</span>
                 </div>
                 <p class="font-sans text-sm text-ink/85 mt-2 leading-relaxed">
                   必要十分な装備をコンパクトに凝縮。日常使いのお買い物から週末の車中泊旅まで軽快にこなす頼もしい相棒です。
                 </p>
               </div>
-              <a href="https://choi-cam.com/lineup/ayumu/" target="_blank" rel="noopener noreferrer"
-                 class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-between font-sans text-xs sm:text-sm font-bold transition-colors">
-                <span>施工事例・公式詳細を見る</span>
-                <span class="font-mono text-base">↗</span>
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="openProductModal('choicam-ayumu')"
+                        class="mag-btn bg-paperdark text-ink hover:bg-mustard px-4 py-3 rounded-xl font-sans text-xs font-bold transition-colors">
+                  写真を拡大・詳細を見る
+                </button>
+                <a href="https://choi-cam.com/lineup/ayumu/" target="_blank" rel="noopener noreferrer"
+                   class="mag-btn bg-mustard text-ink hover:bg-sunset hover:text-paper px-4 py-3 rounded-xl flex items-center justify-center gap-1.5 font-sans text-xs font-bold transition-colors">
+                  <span>施工事例・公式詳細</span>
+                  <span class="font-mono">↗</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -703,101 +765,107 @@
     </section>
 
     <!-- =========================================================
-         04 / BASE & SERVICES (EXTERIOR PHOTO + 4 SERVICE ACCORDIONS ONLY)
+         7. 04 / BASE & SERVICES (左：店舗外観写真 / 右：アコーディオン4項目)
          ========================================================= -->
     <section id="services" class="py-16 sm:py-24 border-b-2 border-ink bg-paperdark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4 pb-5 mb-10 border-b-2 border-ink">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
           <div>
             <span class="font-mono text-xs font-bold text-sunset tracking-widest block mb-1">FEATURE 04 // GARAGE &amp; SERVICE MENU</span>
-            <h2 class="font-poster font-bold text-5xl sm:text-6xl tracking-wide text-ink leading-none">04 / BASE &amp; SERVICES</h2>
+            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-ink leading-none">04 / BASE &amp; SERVICES</h2>
           </div>
           <span class="font-sans font-bold text-sm sm:text-base text-forest">販売・車検整備・カスタム・保険まで一貫対応</span>
         </div>
 
-        <!-- Wide Shop Exterior Photo -->
-        <div class="reveal mag-box rounded-2xl overflow-hidden bg-paper p-2.5 mb-10">
-          <div class="relative aspect-[16/9] sm:aspect-[21/9] rounded-xl overflow-hidden border-2 border-ink">
-            <img src="./JPEG画像 (2).jpeg"
-                 alt="有限会社サナルモータース 店舗外観"
-                 class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1600&q=80';" />
-          </div>
-        </div>
-
-        <!-- 4 Spec-Sheet Accordions -->
-        <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          <!-- 01 -->
-          <div class="accordion-item is-open mag-box bg-paper rounded-xl overflow-hidden">
-            <button type="button" onclick="toggleAccordion(this)"
-                    class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
-              <div class="flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-poster font-bold text-xl flex items-center justify-center shrink-0">01</span>
-                <span class="font-sans font-bold text-base sm:text-lg text-ink">新車・中古車販売</span>
-              </div>
-              <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
-            </button>
-            <div class="accordion-body">
-              <div class="accordion-inner">
-                <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  国内全メーカー対応・スズキ副代理店・JU静岡加盟。普段使いの軽自動車からアウトドアカスタムのベース車探しまで、プロの目利きで最適な一台をご提案します。
-                </div>
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: 店舗外観写真＆キャプション -->
+          <div class="lg:col-span-6 mag-box rounded-2xl overflow-hidden bg-paper p-2.5">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-ink">
+              <img src="./JPEG画像 (2).jpeg"
+                   alt="有限会社サナルモータース 店舗外観"
+                   class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                   onerror="this.onerror=null; this.src='https://placehold.co/1200x900/133224/FAF6EE?text=SANARU+MOTORS+EXTERIOR';" />
+            </div>
+            <div class="pt-3 px-2 pb-1 flex flex-wrap items-center justify-between gap-2">
+              <p class="font-sans text-xs sm:text-sm font-bold text-ink">有限会社サナルモータース 店舗＆民間車検工場</p>
+              <span class="font-mono text-[11px] font-bold text-sunset">HAMAMATSU BASE</span>
             </div>
           </div>
 
-          <!-- 02 -->
-          <div class="accordion-item is-open mag-box bg-paper rounded-xl overflow-hidden">
-            <button type="button" onclick="toggleAccordion(this)"
-                    class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
-              <div class="flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-poster font-bold text-xl flex items-center justify-center shrink-0">02</span>
-                <span class="font-sans font-bold text-base sm:text-lg text-ink">車検・一般整備・鈑金塗装</span>
-              </div>
-              <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
-            </button>
-            <div class="accordion-body">
-              <div class="accordion-inner">
-                <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  民間車検工場完備・国家資格整備士在籍。車検・日常点検・故障修理からキズ・ヘコミの鈑金塗装、ボディを美しく守るガラス樹脂コーティングまで幅広く対応します。
+          <!-- Right: 開閉アコーディオン4項目 -->
+          <div class="lg:col-span-6 space-y-4">
+            <!-- 01 -->
+            <div class="accordion-item is-open mag-box bg-paper rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleAccordion(this)"
+                      class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-oswald font-bold text-xl flex items-center justify-center shrink-0">01</span>
+                  <span class="font-sans font-bold text-base sm:text-lg text-ink">新車・中古車販売</span>
+                </div>
+                <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
+                    国内全メーカー対応・スズキ副代理店・JU静岡加盟。普段使いの軽自動車からアウトドアカスタムのベース車探しまで、プロの目利きで最適な一台をご提案します。
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- 03 -->
-          <div class="accordion-item mag-box bg-paper rounded-xl overflow-hidden">
-            <button type="button" onclick="toggleAccordion(this)"
-                    class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
-              <div class="flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-poster font-bold text-xl flex items-center justify-center shrink-0">03</span>
-                <span class="font-sans font-bold text-base sm:text-lg text-ink">GIWORKS・ちょいCam カスタム＆取付</span>
-              </div>
-              <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
-            </button>
-            <div class="accordion-body">
-              <div class="accordion-inner">
-                <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  デモカー店頭展示中。ルーフテントや軽キャンパー架装はもちろん、パーツの持込相談や構造変更・車検適合のご相談まで整備士が丁寧にサポートします。
+            <!-- 02 -->
+            <div class="accordion-item is-open mag-box bg-paper rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleAccordion(this)"
+                      class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-oswald font-bold text-xl flex items-center justify-center shrink-0">02</span>
+                  <span class="font-sans font-bold text-base sm:text-lg text-ink">車検・一般整備・鈑金塗装</span>
+                </div>
+                <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
+                    民間車検工場完備・国家資格整備士在籍。車検・日常点検・故障修理からキズ・ヘコミの鈑金塗装、ボディを守るコーティングまで幅広く対応します。
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- 04 -->
-          <div class="accordion-item mag-box bg-paper rounded-xl overflow-hidden">
-            <button type="button" onclick="toggleAccordion(this)"
-                    class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
-              <div class="flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-poster font-bold text-xl flex items-center justify-center shrink-0">04</span>
-                <span class="font-sans font-bold text-base sm:text-lg text-ink">自動車保険・マイカーリース</span>
+            <!-- 03 -->
+            <div class="accordion-item mag-box bg-paper rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleAccordion(this)"
+                      class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-oswald font-bold text-xl flex items-center justify-center shrink-0">03</span>
+                  <span class="font-sans font-bold text-base sm:text-lg text-ink">GIWORKS・ちょいCamカスタム施工</span>
+                </div>
+                <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
+                    デモカー店頭展示中。ルーフトップテントや軽キャンパー架装はもちろん、パーツの持込相談や構造変更・車検適合のご相談まで整備士が丁寧にサポートします。
+                  </div>
+                </div>
               </div>
-              <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
-            </button>
-            <div class="accordion-body">
-              <div class="accordion-inner">
-                <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  損保ジャパン正規代理店としての保険見直し・万が一の事故対応から、コアラクラブ加盟店ならではの定額マイカーリースまでトータルでご案内します。
+            </div>
+
+            <!-- 04 -->
+            <div class="accordion-item mag-box bg-paper rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleAccordion(this)"
+                      class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-paperdark/60 transition-colors">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-lg bg-forest text-mustard font-oswald font-bold text-xl flex items-center justify-center shrink-0">04</span>
+                  <span class="font-sans font-bold text-base sm:text-lg text-ink">自動車保険・カーリース</span>
+                </div>
+                <span class="accordion-plus font-mono text-2xl font-bold text-sunset shrink-0">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-ink/20 font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
+                    損保ジャパン正規代理店としての保険見直し・万が一の事故対応から、定額で安心のマイカーリースまでトータルでご案内します。
+                  </div>
                 </div>
               </div>
             </div>
@@ -807,27 +875,27 @@
     </section>
 
     <!-- =========================================================
-         05 / ACCESS (SINGLE CONSOLIDATED SHOP INFO & GOOGLE MAP)
+         8. 05 / ACCESS (Googleマップ埋め込み＆店舗情報カード)
          ========================================================= -->
     <section id="access" class="py-16 sm:py-24 border-b-2 border-ink graph-grid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
           <div>
             <span class="font-mono text-xs font-bold text-sunset tracking-widest block mb-1">FEATURE 05 // LOCATION &amp; MAP</span>
-            <h2 class="font-poster font-bold text-5xl sm:text-6xl tracking-wide text-ink leading-none">05 / ACCESS</h2>
+            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-ink leading-none">05 / ACCESS</h2>
           </div>
           <span class="font-sans font-bold text-sm sm:text-base text-forest">静岡県浜松市中央区佐鳴台3丁目52-31</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Left: Shop Info Card -->
-          <div class="lg:col-span-5 reveal mag-box bg-paper rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <!-- Left: 店舗情報カード -->
+          <div class="lg:col-span-5 mag-box bg-paper rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div class="space-y-5">
               <div>
                 <span class="inline-block bg-mustard text-ink border-2 border-ink px-2.5 py-0.5 rounded font-mono text-[10px] font-bold tracking-widest mb-2">
                   SANARU MOTORS BASE
                 </span>
-                <h3 class="font-sans font-black text-2xl text-ink">有限会社 サナルモータース</h3>
+                <h3 class="font-sans font-black text-2xl text-ink">有限会社サナルモータース</h3>
               </div>
 
               <dl class="space-y-3.5 text-sm font-sans border-t-2 border-dashed border-ink/20 pt-4">
@@ -849,32 +917,32 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div class="bg-paperdark border-2 border-ink/20 rounded-lg p-2.5">
-                    <dt class="font-mono text-[10px] font-bold text-sunset tracking-wider">OPEN HOURS</dt>
-                    <dd class="font-bold text-ink text-xs sm:text-sm mt-0.5">9:00〜18:30</dd>
+                    <dt class="font-mono text-[10px] font-bold text-sunset tracking-wider">営業時間</dt>
+                    <dd class="font-bold text-ink text-sm mt-0.5">9:00〜18:30</dd>
                   </div>
                   <div class="bg-paperdark border-2 border-ink/20 rounded-lg p-2.5">
-                    <dt class="font-mono text-[10px] font-bold text-sunset tracking-wider">CLOSED</dt>
-                    <dd class="font-bold text-ink text-xs sm:text-sm mt-0.5">日曜・祝日</dd>
+                    <dt class="font-mono text-[10px] font-bold text-sunset tracking-wider">定休日</dt>
+                    <dd class="font-bold text-ink text-sm mt-0.5">日曜・祝日</dd>
                   </div>
                 </div>
               </dl>
             </div>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=静岡県浜松市中央区佐鳴台3丁目52-31+サナルモータース"
+            <a href="https://maps.google.com/maps?q=有限会社サナルモータース"
                target="_blank" rel="noopener noreferrer"
                class="mag-btn bg-sunset text-paper px-5 py-3.5 rounded-xl font-sans font-bold text-sm flex items-center justify-center gap-2">
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
               </svg>
-              <span>Googleマップで経路を見る ↗</span>
+              <span>Googleマップで経路を開く ↗</span>
             </a>
           </div>
 
-          <!-- Right: Embedded Google Map -->
-          <div class="lg:col-span-7 reveal mag-box bg-paper rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[420px]">
+          <!-- Right: Googleマップ埋め込み -->
+          <div class="lg:col-span-7 mag-box bg-paper rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[420px]">
             <iframe
               title="有限会社サナルモータース Googleマップ"
-              src="https://maps.google.com/maps?q=有限会社サナルモータース+静岡県浜松市中央区佐鳴台3丁目52-31&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=有限会社サナルモータース&output=embed&z=16"
               class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -886,23 +954,23 @@
     </section>
 
     <!-- =========================================================
-         06 / DOCUMENTS (4 PDF VIEWER CARDS) & SOMPO JAPAN AGENCY
+         9. 06 / DOCUMENTS & INSURANCE (PDF 4枚＋損保ジャパン代理店)
          ========================================================= -->
     <section id="documents" class="py-16 sm:py-24 border-b-2 border-ink bg-paperdark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal flex flex-wrap items-end justify-between gap-4 pb-5 mb-10 border-b-2 border-ink">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-10 border-b-2 border-ink">
           <div>
             <span class="font-mono text-xs font-bold text-sunset tracking-widest block mb-1">FEATURE 06 // OFFICIAL DOCUMENTS &amp; INSURANCE</span>
-            <h2 class="font-poster font-bold text-5xl sm:text-6xl tracking-wide text-ink leading-none">06 / DOCUMENTS &amp; INSURANCE</h2>
+            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-ink leading-none">06 / DOCUMENTS &amp; INSURANCE</h2>
           </div>
-          <span class="font-sans font-bold text-sm sm:text-base text-forest">各種宣言・方針（PDF）＆ 損保ジャパン正規代理店</span>
+          <span class="font-sans font-bold text-sm sm:text-base text-forest">各種宣言・規程（PDF）＆ 損保ジャパン正規代理店</span>
         </div>
 
-        <!-- Top Row: 4 Clickable PDF Document Cards (2x2 Grid) -->
+        <!-- PDF 4枚グリッド（GitHubの実ファイル名と完全一致＋スペース揺れ自動対応） -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
           <!-- DOC 01: FD宣言 -->
-          <button type="button" onclick="openPdfModal('FD宣言（お客様本位の業務運営方針）', './fd-sengen.pdf')"
-                  class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
+          <button type="button" onclick="openPdfModalByKey('fd')"
+                  class="mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 01 // PDF</span>
               <span class="w-9 h-9 rounded-lg bg-paperdark border-2 border-ink flex items-center justify-center font-mono text-xs font-bold text-sunset group-hover:bg-sunset group-hover:text-paper transition-colors">PDF</span>
@@ -918,8 +986,8 @@
           </button>
 
           <!-- DOC 02: 勧誘方針 -->
-          <button type="button" onclick="openPdfModal('勧誘方針（金融商品販売法に基づく方針）', './document-2.pdf')"
-                  class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
+          <button type="button" onclick="openPdfModalByKey('kanyu')"
+                  class="mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 02 // PDF</span>
               <span class="w-9 h-9 rounded-lg bg-paperdark border-2 border-ink flex items-center justify-center font-mono text-xs font-bold text-sunset group-hover:bg-sunset group-hover:text-paper transition-colors">PDF</span>
@@ -935,8 +1003,8 @@
           </button>
 
           <!-- DOC 03: プライバシーポリシー -->
-          <button type="button" onclick="openPdfModal('プライバシーポリシー（個人情報保護方針）', './document-3.pdf')"
-                  class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
+          <button type="button" onclick="openPdfModalByKey('privacy')"
+                  class="mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 03 // PDF</span>
               <span class="w-9 h-9 rounded-lg bg-paperdark border-2 border-ink flex items-center justify-center font-mono text-xs font-bold text-sunset group-hover:bg-sunset group-hover:text-paper transition-colors">PDF</span>
@@ -951,16 +1019,16 @@
             </div>
           </button>
 
-          <!-- DOC 04: 比較推奨販売方針 -->
-          <button type="button" onclick="openPdfModal('比較推奨販売方針（保険募集に関する方針）', './document-4.pdf')"
-                  class="reveal mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
+          <!-- DOC 04: 個人情報の保護に関する規程 -->
+          <button type="button" onclick="openPdfModalByKey('regulation')"
+                  class="mag-box mag-box-hover bg-paper rounded-2xl p-6 text-left flex flex-col justify-between gap-4 group">
             <div class="flex items-start justify-between gap-3">
               <span class="bg-forest text-mustard font-mono text-xs font-bold px-2.5 py-1 rounded">DOC 04 // PDF</span>
               <span class="w-9 h-9 rounded-lg bg-paperdark border-2 border-ink flex items-center justify-center font-mono text-xs font-bold text-sunset group-hover:bg-sunset group-hover:text-paper transition-colors">PDF</span>
             </div>
             <div>
-              <h3 class="font-sans font-black text-xl text-ink group-hover:text-sunset transition-colors">比較推奨販売方針</h3>
-              <p class="font-sans text-xs sm:text-sm text-ink/75 mt-1">保険募集に関する方針</p>
+              <h3 class="font-sans font-black text-xl text-ink group-hover:text-sunset transition-colors">個人情報の保護に関する規程</h3>
+              <p class="font-sans text-xs sm:text-sm text-ink/75 mt-1">個人情報の適正な取扱いに関する規程</p>
             </div>
             <div class="pt-3 border-t-2 border-dashed border-ink/15 flex items-center justify-between font-sans text-xs font-bold text-forest">
               <span>PDFを表示する</span>
@@ -969,11 +1037,10 @@
           </button>
         </div>
 
-        <!-- Bottom Row: Official Sompo Japan Agency Full-Width Banner with Authentic "The Global Ring" SVG -->
+        <!-- 損保ジャパン正規代理店バナー（The Global Ring精密SVG＋SOMPO 損保ジャパン） -->
         <a href="https://www.sompo-japan.co.jp/" target="_blank" rel="noopener noreferrer"
-           class="reveal mag-box mag-box-hover block bg-white text-ink rounded-2xl p-6 sm:p-8 border-t-[6px] border-t-sompored">
+           class="mag-box mag-box-hover block bg-white text-ink rounded-2xl p-6 sm:p-8 border-t-[6px] border-t-sompored">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <!-- Left: Official-Style White Badge with The Global Ring + SOMPO 損保ジャパン -->
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
               <div class="inline-flex items-center gap-3.5 bg-white border-2 border-ink/15 rounded-xl px-5 py-3.5 shadow-sm shrink-0 self-start">
                 <svg class="w-14 h-14 shrink-0" aria-label="SOMPO 損保ジャパン The Global Ring">
@@ -998,7 +1065,6 @@
               </div>
             </div>
 
-            <!-- Right: CTA Button -->
             <span class="mag-btn bg-sompored text-white px-6 py-3.5 rounded-xl font-sans font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 self-start lg:self-center">
               <span>公式サイトを見る</span>
               <span>↗</span>
@@ -1009,27 +1075,25 @@
     </section>
 
     <!-- =========================================================
-         SNS & CONTACT (OFFICIAL INSTAGRAM BANNER + LINE SECTION)
+         10. INSTAGRAM & LINE SECTION
          ========================================================= -->
     <section class="py-16 sm:py-24 bg-paper border-b-2 border-ink">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-
-        <!-- Official Instagram Banner -->
+        <!-- Instagram 公式バナー -->
         <a href="https://www.instagram.com/sanarumotors/" target="_blank" rel="noopener noreferrer"
-           class="reveal mag-box mag-box-hover block bg-white rounded-2xl p-6 sm:p-8 text-ink">
+           class="mag-box mag-box-hover block bg-white rounded-2xl p-6 sm:p-8 text-ink">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div class="flex items-center gap-4 sm:gap-5">
-              <!-- Official Radial-Gradient Instagram App Icon SVG -->
-              <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[3px_3px_0_#161616]" aria-label="Instagram 公式アイコン">
+              <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[3px_3px_0_#141A17]" aria-label="Instagram 公式アイコン">
                 <use href="#instagram-official-icon"></use>
               </svg>
               <div>
                 <span class="inline-block bg-gradient-to-r from-[#fd5949] via-[#d6249f] to-[#285AEB] text-white font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded">
                   OFFICIAL INSTAGRAM
                 </span>
-                <h3 class="font-poster font-bold text-3xl sm:text-4xl tracking-wide leading-none mt-1.5 text-ink">@sanarumotors</h3>
+                <h3 class="font-oswald font-bold text-3xl sm:text-4xl tracking-wide leading-none mt-1.5 text-ink">@sanarumotors</h3>
                 <p class="font-sans text-xs sm:text-sm font-medium text-ink/80 mt-1.5">
-                  カスタム事例や日々のガレージ風景を毎日発信中！
+                  カスタム事例や日々のガレージ風景を発信中！
                 </p>
               </div>
             </div>
@@ -1039,8 +1103,8 @@
           </div>
         </a>
 
-        <!-- Official LINE Consultation Section -->
-        <div class="reveal mag-box bg-forest text-paper rounded-2xl p-8 sm:p-12 text-center border-2 border-mustard">
+        <!-- LINE 公式相談セクション -->
+        <div class="mag-box bg-forest text-paper rounded-2xl p-8 sm:p-12 text-center border-2 border-mustard">
           <span class="inline-block bg-linegreen text-white font-mono text-xs font-bold tracking-widest px-3.5 py-1 rounded-full mb-4">
             OFFICIAL LINE // 24H RECEPTION
           </span>
@@ -1063,30 +1127,29 @@
             </a>
           </div>
         </div>
-
       </div>
     </section>
   </main>
 
   <!-- =========================================================
-       FOOTER (INK BLACK #161616)
+       11. FOOTER
        ========================================================= -->
   <footer class="bg-ink text-paper py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-paper/20">
-        <!-- Brand & Official Color SNS Buttons -->
+        <!-- 会社ロゴ＆SNS公式ボタン -->
         <div class="md:col-span-5 flex items-start gap-3.5">
-          <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+          <div class="w-14 h-14 shrink-0 flex items-center justify-center">
             <img src="./ロゴ_透過.png"
                  alt="サナルモータース ロゴ"
                  class="w-full h-full object-contain"
-                 onerror="handleLogoFallback(this, './logo-icon.png', 'svg-logo-footer-fallback')" />
-            <svg id="svg-logo-footer-fallback" class="hidden w-12 h-12" aria-label="サナルモータース エンブレム">
+                 onerror="showLogoSvgFallback(this, 'svg-logo-footer')" />
+            <svg id="svg-logo-footer" class="hidden w-14 h-14" aria-label="サナルモータース エンブレム">
               <use href="#sanaru-guitar-pick-emblem"></use>
             </svg>
           </div>
           <div>
-            <span class="block font-poster font-bold text-2xl tracking-wider">SANARU MOTORS</span>
+            <span class="block font-oswald font-bold text-2xl tracking-wider">SANARU MOTORS</span>
             <span class="block font-sans text-xs text-mustard font-bold mt-1">楽しいを探そう。整備士が、遊びを設計する。</span>
             <div class="flex flex-wrap items-center gap-3 mt-4">
               <a href="https://www.instagram.com/sanarumotors/" target="_blank" rel="noopener noreferrer"
@@ -1103,7 +1166,7 @@
           </div>
         </div>
 
-        <!-- Hours & Contact -->
+        <!-- 営業時間・連絡先 -->
         <div class="md:col-span-5 font-sans text-xs sm:text-sm space-y-1.5 text-paper/85">
           <p class="font-bold text-base text-paper mb-1">有限会社 サナルモータース</p>
           <p>〒432-8021 静岡県浜松市中央区佐鳴台3丁目52-31</p>
@@ -1113,8 +1176,8 @@
           <p class="text-xs text-paper/75">営業時間 9:00〜18:30 ／ 定休日：日曜・祝日</p>
         </div>
 
-        <!-- Quick Links -->
-        <div class="md:col-span-2 font-poster text-base tracking-wider space-y-1.5 text-paper/80">
+        <!-- クイックリンク -->
+        <div class="md:col-span-2 font-oswald text-base tracking-wider space-y-1.5 text-paper/80">
           <a href="#news" class="block hover:text-mustard">NEWS</a>
           <a href="#philosophy" class="block hover:text-mustard">01 / PHILOSOPHY</a>
           <a href="#giworks" class="block hover:text-mustard">02 / GIWORKS</a>
@@ -1126,16 +1189,48 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-paper/60">
-        <p>&copy; 1976-2026 SANARU MOTORS Co., Ltd.</p>
+        <p>&copy; 有限会社サナルモータース / SANARU MOTORS. All Rights Reserved.</p>
         <p>HAMAMATSU, SHIZUOKA // SINCE 1976</p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================
-       PDF VIEWER MODAL (FOR ALL 4 OFFICIAL DOCUMENTS)
+       PRODUCT MODAL (GIWORKS & ちょいCam 拡大写真＆詳細モーダル)
        ========================================================= -->
-  <div id="pdf-modal" onclick="handlePdfBackdropClick(event)"
+  <div id="product-modal" onclick="handleBackdropClick(event, 'product-modal')"
+       class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-ink/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-3xl max-h-[90vh] bg-paper border-2 border-ink rounded-2xl overflow-hidden flex flex-col shadow-[8px_8px_0_#D9A02E]">
+      <div class="px-5 py-4 bg-forest text-paper flex items-center justify-between gap-3 border-b-2 border-ink">
+        <div>
+          <span id="product-modal-brand" class="block font-mono text-[10px] text-mustard tracking-widest"></span>
+          <h3 id="product-modal-title" class="font-sans font-black text-base sm:text-lg"></h3>
+        </div>
+        <button type="button" onclick="closeProductModal()" aria-label="閉じる"
+                class="w-9 h-9 rounded-lg bg-paper text-ink border-2 border-ink font-mono font-bold text-sm flex items-center justify-center hover:bg-sunset hover:text-paper transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div class="rounded-xl overflow-hidden border-2 border-ink bg-ink/5 flex items-center justify-center max-h-[55vh]">
+          <img id="product-modal-img" src="" alt="" class="w-full h-full max-h-[55vh] object-contain" />
+        </div>
+        <p id="product-modal-desc" class="font-sans text-sm text-ink/85 leading-relaxed"></p>
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t-2 border-dashed border-ink/15">
+          <a id="product-modal-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="mag-btn bg-sunset text-paper px-5 py-2.5 rounded-xl font-sans font-bold text-xs sm:text-sm inline-flex items-center gap-2">
+            <span>施工事例・公式ページを見る</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PDF VIEWER MODAL (PDF 4枚用ビューワー)
+       ========================================================= -->
+  <div id="pdf-modal" onclick="handleBackdropClick(event, 'pdf-modal')"
        class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-ink/80 backdrop-blur-sm">
     <div class="relative w-full max-w-4xl h-[86vh] bg-paper border-2 border-ink rounded-2xl overflow-hidden flex flex-col shadow-[8px_8px_0_#D9A02E]">
       <div class="px-5 py-4 bg-forest text-paper flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink">
@@ -1146,7 +1241,7 @@
         <div class="flex items-center gap-2.5">
           <a id="pdf-modal-external" href="#" target="_blank" rel="noopener noreferrer"
              class="px-4 py-2 rounded-lg bg-mustard text-ink border-2 border-ink font-sans font-bold text-xs hover:brightness-105">
-            別タブで大きく開く ↗
+            PDFを新しいタブで開く ↗
           </a>
           <button type="button" onclick="closePdfModal()" aria-label="閉じる"
                   class="w-9 h-9 rounded-lg bg-paper text-ink border-2 border-ink font-mono font-bold text-sm flex items-center justify-center hover:bg-sunset hover:text-paper transition-colors">
@@ -1161,40 +1256,60 @@
   </div>
 
   <!-- =========================================================
-       INTERACTIVE SCRIPTS (VANILLA JS)
+       INTERACTIVE SCRIPTS (VANILLA JS - エラーハンドリング完備)
        ========================================================= -->
   <script>
     /* ---------------------------------------------------------
-       0. Reliable Chained Image & Logo Fallback Helpers
+       1. Googleスプレッドシート CSV自動連携（新着情報・休業日）
        --------------------------------------------------------- */
-    function handleLogoFallback(img, secondarySrc, svgFallbackId) {
-      if (!img.dataset.triedSecondary) {
-        img.dataset.triedSecondary = "true";
-        img.src = secondarySrc;
-      } else {
-        img.onerror = null;
-        img.classList.add("hidden");
-        const svgEl = document.getElementById(svgFallbackId);
-        if (svgEl) svgEl.classList.remove("hidden");
+    // スプレッドシートを「ウェブに公開（CSV）」したURLをここに貼ると自動更新されます
+    const NEWS_SHEET_CSV_URL = "";
+
+    const DEFAULT_NEWS_ITEMS = [
+      {
+        date: "2026.12.15",
+        category: "休業日",
+        text: "年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。"
+      },
+      {
+        date: "2026.12.01",
+        category: "お知らせ",
+        text: "GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」店頭展示中です！お気軽に見学にお越しください。"
+      },
+      {
+        date: "2026.11.20",
+        category: "イベント",
+        text: "冬のアウトドア・車中泊カスタム相談会を受付中。LINEから24時間いつでもご予約いただけます。"
       }
+    ];
+
+    function getCategoryBadgeClass(category) {
+      if (category.includes("休業")) return "bg-sunset text-paper";
+      if (category.includes("イベント")) return "bg-mustard text-ink";
+      return "bg-forest text-mustard";
     }
 
-    function handleImageFallback(img, secondarySrc, stockFallbackUrl) {
-      if (!img.dataset.triedSecondary) {
-        img.dataset.triedSecondary = "true";
-        img.src = secondarySrc;
-      } else {
-        img.onerror = null;
-        img.src = stockFallbackUrl;
-      }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    /* ---------------------------------------------------------
-       1. Google Sheets CSV Auto-Load for NEWS & HOLIDAYS
-// ... existing code ... -->
-    setInterval(() => {
-      switchHeroScene(currentHeroIndex === 0 ? 1 : 0);
-    }, 6000);
+    function renderNews(items) {
+      const listEl = document.getElementById("news-list");
+      if (!listEl) return;
+      listEl.innerHTML = items.map(item => `
+        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
+            <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}">
+              ${escapeHtml(item.category)}
+            </span>
+          </div>
+          <p class="font-sans text-sm text-ink font-medium leading-relaxed">
+            ${escapeHtml(item.text)}
           </p>
         </li>
       `).join("");
@@ -1207,31 +1322,36 @@
       }
       try {
         const res = await fetch(NEWS_SHEET_CSV_URL);
-        if (!res.ok) throw new Error("Failed to fetch CSV");
+        if (!res.ok) throw new Error("CSV fetch failed");
         const csvText = await res.text();
         const rows = csvText.trim().split(/\r?\n/).slice(1);
         const parsed = rows
           .map(row => {
             const cols = row.split(",").map(c => c.replace(/^"|"$/g, "").trim());
-            return { date: cols[0] || "", category: cols[1] || "お知らせ", text: cols[2] || "" };
+            return {
+              date: cols[0] || "",
+              category: cols[1] || "お知らせ",
+              text: cols[2] || ""
+            };
           })
           .filter(item => item.text);
-        renderNews(parsed.length ? parsed.reverse() : DEFAULT_NEWS_ITEMS);
+        renderNews(parsed.length > 0 ? parsed.reverse() : DEFAULT_NEWS_ITEMS);
       } catch (err) {
-        console.warn("Google Sheets CSV load fallback:", err);
+        console.warn("NEWS CSV fallback:", err);
         renderNews(DEFAULT_NEWS_ITEMS);
       }
     }
 
     /* ---------------------------------------------------------
-       2. Mobile Menu Toggle
+       2. モバイルメニュー開閉
        --------------------------------------------------------- */
     function toggleMobileMenu() {
-      document.getElementById("mobile-menu").classList.toggle("hidden");
+      const menu = document.getElementById("mobile-menu");
+      if (menu) menu.classList.toggle("hidden");
     }
 
     /* ---------------------------------------------------------
-       3. Hero 2-Scene Switcher (Manual + Auto)
+       3. ヒーロー 2シーン切替（手動＆自動）
        --------------------------------------------------------- */
     const heroCaptions = [
       "SCENE 01 // GIWORKS ルーフトップテント仕様",
@@ -1245,7 +1365,7 @@
         slide.classList.toggle("opacity-100", i === index);
         slide.classList.toggle("opacity-0", i !== index);
       });
-      [0, 1].forEach((i) => {
+      [0, 1].forEach(i => {
         const btn = document.getElementById(`btn-scene-${i}`);
         if (!btn) return;
         if (i === index) {
@@ -1265,65 +1385,162 @@
     }, 8000);
 
     /* ---------------------------------------------------------
-       4. Accordion Toggle
+       4. サービスアコーディオン開閉
        --------------------------------------------------------- */
     function toggleAccordion(btn) {
-      btn.closest(".accordion-item").classList.toggle("is-open");
+      const item = btn.closest(".accordion-item");
+      if (item) item.classList.toggle("is-open");
     }
 
     /* ---------------------------------------------------------
-       5. PDF Viewer Modal (Open / Close / Backdrop / ESC)
+       5. GIWORKS & ちょいCam 拡大モーダル
        --------------------------------------------------------- */
-    function openPdfModal(title, pdfPath) {
-      document.getElementById("pdf-modal-title").textContent = title;
-      document.getElementById("pdf-modal-external").href = pdfPath;
-      document.getElementById("pdf-modal-iframe").src = pdfPath;
+    const PRODUCT_DATA = {
+      'gi-a13': {
+        brand: 'GIWORKS // OFFICIAL DEALER',
+        title: 'GI-A1.3 ルーフトップテント',
+        img: './グレー オレンジ モダン セール Instagram投稿 (8).png',
+        desc: 'ハードシェル最薄クラス14cm、設営約1分、大人2名対応。ジムニー専用マウントにも対応する新型フラッグシップモデル。店頭デモカーにて実物をご覧いただけます。',
+        url: 'https://www.giwork-s.com/'
+      },
+      'gi-a128': {
+        brand: 'GIWORKS // OFFICIAL DEALER',
+        title: 'GI-A1.28 ルーフトップテント＆オーニング',
+        img: './グレー オレンジ モダン セール Instagram投稿 (6).png',
+        desc: '高純度アルミ合金シェルの軽量タフ設計。270度サイドオーニング展開にも対応し、街乗りとフィールドを自在に繋ぎます。取付・構造相談も整備士にお任せください。',
+        url: 'https://www.giwork-s.com/'
+      },
+      'choicam-yutaka': {
+        brand: 'ちょいCam // KEI CAMPERVAN',
+        title: 'ちょいCam 豊（ゆたか）',
+        img: './グレー オレンジ モダン セール Instagram投稿 - 2 (4).png',
+        desc: '三河の家具職人が手掛けた最上位フル装備モデル。大容量収納キャビネット＆テーブル＆全面フラットベッドで、軽自動車とは思えない快適な車中泊旅を叶えます。',
+        url: 'https://choi-cam.com/lineup/yutaka/'
+      },
+      'choicam-ayumu': {
+        brand: 'ちょいCam // KEI CAMPERVAN',
+        title: 'ちょいCam 歩（あゆみ）',
+        img: './グレー オレンジ モダン セール Instagram投稿 - 2 (3).png',
+        desc: '必要十分な装備をコンパクトに凝縮。日常使いのお買い物から週末の車中泊旅まで軽快にこなす頼もしい相棒です。ベース車両選びから架装まで一貫対応します。',
+        url: 'https://choi-cam.com/lineup/ayumu/'
+      }
+    };
 
-      const modal = document.getElementById("pdf-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
+    function openProductModal(key) {
+      const data = PRODUCT_DATA[key];
+      if (!data) return;
+      document.getElementById('product-modal-brand').textContent = data.brand;
+      document.getElementById('product-modal-title').textContent = data.title;
+      const imgEl = document.getElementById('product-modal-img');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/800x1000/133224/FAF6EE?text=' + encodeURIComponent(data.title);
+      };
+      imgEl.src = data.img;
+      imgEl.alt = data.title;
+      document.getElementById('product-modal-desc').textContent = data.desc;
+      document.getElementById('product-modal-link').href = data.url;
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* ---------------------------------------------------------
+       6. PDF 4枚ビューワー（候補パスHEAD確認＋スペース揺れ対応）
+       --------------------------------------------------------- */
+    const PDF_DOCS = {
+      fd: {
+        title: 'FD宣言（お客様本位の業務運営方針）',
+        candidates: [
+          './FD宣言（有限会社サナルモータース） .pdf',
+          './FD宣言（有限会社サナルモータース）.pdf'
+        ]
+      },
+      kanyu: {
+        title: '勧誘方針（金融商品販売法に基づく方針）',
+        candidates: [
+          './勧誘方針_有限会社サナルモータース.pdf'
+        ]
+      },
+      privacy: {
+        title: 'プライバシーポリシー（個人情報保護方針）',
+        candidates: [
+          './プライバシーポリシー_有限会社サナルモータース.pdf'
+        ]
+      },
+      regulation: {
+        title: '個人情報の保護に関する規程',
+        candidates: [
+          './個人情報の保護に関する規程_有限会社サナルモータース.pdf'
+        ]
+      }
+    };
+
+    async function resolvePdfPath(candidates) {
+      for (const path of candidates) {
+        try {
+          const res = await fetch(encodeURI(path), { method: 'HEAD' });
+          if (res.ok) return encodeURI(path);
+        } catch (e) {
+          // ローカルプレビューやHEAD非対応環境では無視して次へ
+        }
+      }
+      return encodeURI(candidates[0]);
+    }
+
+    async function openPdfModalByKey(key) {
+      const doc = PDF_DOCS[key];
+      if (!doc) return;
+
+      document.getElementById('pdf-modal-title').textContent = doc.title;
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      const resolvedUrl = await resolvePdfPath(doc.candidates);
+      document.getElementById('pdf-modal-external').href = resolvedUrl;
+      document.getElementById('pdf-modal-iframe').src = resolvedUrl;
     }
 
     function closePdfModal() {
-      const modal = document.getElementById("pdf-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.getElementById("pdf-modal-iframe").src = "";
-      document.body.style.overflow = "";
+      const modal = document.getElementById('pdf-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('pdf-modal-iframe').src = '';
+      document.body.style.overflow = '';
     }
 
-    function handlePdfBackdropClick(event) {
-      if (event.target.id === "pdf-modal") {
-        closePdfModal();
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === 'pdf-modal') closePdfModal();
+        if (modalId === 'product-modal') closeProductModal();
       }
     }
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        const modal = document.getElementById("pdf-modal");
-        if (modal && !modal.classList.contains("hidden")) {
-          closePdfModal();
-        }
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closePdfModal();
+        closeProductModal();
       }
     });
 
     /* ---------------------------------------------------------
-       6. Scroll Reveal Observer & Initialization
+       7. 初期化
        --------------------------------------------------------- */
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener('DOMContentLoaded', () => {
       loadNewsFromSheet();
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     });
   </script>
 </body>
