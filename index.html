@@ -1006,37 +1006,54 @@
           </button>
         </div>
 
-        <!-- 損保ジャパン正規代理店バナー（The Global Ring精密SVG＋SOMPO 損保ジャパン） -->
+        <!-- 損保ジャパン正規代理店バナー（添付ロゴ背景透過＋大型レイアウト） -->
         <a href="https://www.sompo-japan.co.jp/" target="_blank" rel="noopener noreferrer"
-           class="mag-box mag-box-hover block bg-white text-ink rounded-2xl p-6 sm:p-8 border-t-[6px] border-t-sompored">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div class="inline-flex items-center gap-3.5 bg-white border-2 border-ink/15 rounded-xl px-5 py-3.5 shadow-sm shrink-0 self-start">
-                <svg class="w-14 h-14 shrink-0" aria-label="SOMPO 損保ジャパン The Global Ring">
-                  <use href="#sompo-global-ring"></use>
-                </svg>
-                <div class="leading-none">
-                  <span class="block font-sans font-black text-xl sm:text-2xl tracking-[0.06em] text-sompored">SOMPO</span>
-                  <span class="block font-sans font-black text-lg sm:text-xl tracking-tight text-ink mt-1">損保ジャパン</span>
+           class="mag-box mag-box-hover block bg-gradient-to-br from-white via-paper to-paperdark/70 text-ink rounded-2xl p-7 sm:p-10 lg:p-12 border-t-[8px] border-t-sompored">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-5 flex-1">
+              <!-- 正規代理店バッジ -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-block bg-sompored text-white font-mono text-xs sm:text-sm font-bold px-3.5 py-1 rounded-md tracking-wider shadow-[2px_2px_0_#141A17]">
+                  OFFICIAL AGENCY
+                </span>
+                <span class="inline-block bg-paper text-sompored border-2 border-sompored font-sans text-xs sm:text-sm font-black px-3 py-0.5 rounded-md">
+                  損害保険ジャパン 正規代理店
+                </span>
+              </div>
+
+              <!-- 添付ロゴ画像（mix-blend-multiplyで白背景を透過してバナーへ自然に馴染ませる） -->
+              <div class="py-1">
+                <img src="./sonpoJ_logo.png"
+                     alt="SOMPO 損保ジャパン 公式ロゴ"
+                     class="h-14 sm:h-20 lg:h-24 w-auto max-w-full object-contain mix-blend-multiply select-none"
+                     onerror="showLogoSvgFallback(this, 'svg-logo-sompo')" />
+                <!-- 画像未アップロード時のフォールバックSVG -->
+                <div id="svg-logo-sompo" class="hidden inline-flex items-center gap-4">
+                  <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" aria-label="SOMPO 損保ジャパン The Global Ring">
+                    <use href="#sompo-global-ring"></use>
+                  </svg>
+                  <div class="leading-none">
+                    <span class="block font-sans font-black text-2xl sm:text-3xl tracking-[0.06em] text-sompored">SOMPO</span>
+                    <span class="block font-sans font-black text-xl sm:text-2xl tracking-tight text-ink mt-1">損保ジャパン</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="space-y-1">
-                <span class="inline-block bg-sompored text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded tracking-wider">
-                  OFFICIAL AGENCY
-                </span>
-                <h3 class="font-sans font-black text-lg sm:text-xl text-ink">
-                  損害保険ジャパン株式会社 正規代理店
+              <!-- 見出し＆説明文 -->
+              <div class="space-y-2.5 pt-1 border-t-2 border-dashed border-ink/15">
+                <h3 class="font-sans font-black text-2xl sm:text-3xl lg:text-4xl text-ink leading-tight tracking-tight">
+                  損害保険ジャパン株式会社 <span class="text-sompored">正規代理店</span>
                 </h3>
-                <p class="font-sans text-xs sm:text-sm text-ink/75 leading-relaxed">
-                  お車の保険から暮らしの安心までトータルサポート。保険の見直しや万が一の事故対応もお気軽にご相談ください。
+                <p class="font-sans text-sm sm:text-base text-ink/80 leading-relaxed max-w-2xl">
+                  お車の自動車保険から暮らしの安心までトータルサポート。保険の見直し・新規ご加入・万が一の事故対応まで、地域密着の代理店としてお気軽にご相談ください。
                 </p>
               </div>
             </div>
 
-            <span class="mag-btn bg-sompored text-white px-6 py-3.5 rounded-xl font-sans font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 self-start lg:self-center">
+            <!-- 公式サイトボタン -->
+            <span class="mag-btn bg-sompored text-white px-7 sm:px-9 py-4 sm:py-5 rounded-xl font-sans font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shrink-0 self-start lg:self-center">
               <span>公式サイトを見る</span>
-              <span>↗</span>
+              <span class="text-lg leading-none">↗</span>
             </span>
           </div>
         </a>
