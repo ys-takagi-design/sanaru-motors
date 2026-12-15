@@ -177,12 +177,12 @@
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
     <defs>
       <!-- Instagram 公式ラジアルグラデーション -->
-      <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
-        <stop offset="0%" stop-color="#fdf497" />
-        <stop offset="5%" stop-color="#fdf497" />
-        <stop offset="45%" stop-color="#fd5949" />
-        <stop offset="60%" stop-color="#d6249f" />
-        <stop offset="90%" stop-color="#285AEB" />
+      <radialGradient id="igGrad" cx="28%" cy="105%" r="145%">
+        <stop offset="0%" stop-color="#FFD600" />
+        <stop offset="18%" stop-color="#FF7A00" />
+        <stop offset="48%" stop-color="#FF0069" />
+        <stop offset="76%" stop-color="#D300C5" />
+        <stop offset="100%" stop-color="#7638FA" />
       </radialGradient>
 
       <!-- 損保ジャパン 赤球体グラデーション -->
@@ -256,10 +256,17 @@
 
     <!-- 3. Instagram 公式アイコン -->
     <symbol id="instagram-official-icon" viewBox="0 0 100 100">
-      <rect x="0" y="0" width="100" height="100" rx="24" fill="url(#igGrad)" />
-      <rect x="19" y="19" width="62" height="62" rx="17" fill="none" stroke="#FFFFFF" stroke-width="7.5" />
-      <circle cx="50" cy="50" r="17" fill="none" stroke="#FFFFFF" stroke-width="7.5" />
-      <circle cx="72" cy="28" r="4.5" fill="#FFFFFF" />
+      <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#igGrad)" />
+      <rect x="18" y="18" width="64" height="64" rx="18" fill="none" stroke="#FFFFFF" stroke-width="8" />
+      <circle cx="50" cy="50" r="16.5" fill="none" stroke="#FFFFFF" stroke-width="8" />
+      <circle cx="71.5" cy="28.5" r="5" fill="#FFFFFF" />
+    </symbol>
+
+    <!-- 3b. Instagram 白抜きカメラアイコン（グラデーション背景ボタン用） -->
+    <symbol id="instagram-white-glyph" viewBox="0 0 100 100">
+      <rect x="10" y="10" width="80" height="80" rx="22" fill="none" stroke="currentColor" stroke-width="9" />
+      <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="9" />
+      <circle cx="74" cy="26" r="6" fill="currentColor" />
     </symbol>
 
     <!-- 4. 損保ジャパン 公式「The Global Ring」 -->
@@ -1008,7 +1015,7 @@
 
         <!-- 損保ジャパン正規代理店バナー（添付ロゴ背景透過＋大型レイアウト） -->
         <a href="https://www.sompo-japan.co.jp/" target="_blank" rel="noopener noreferrer"
-           class="mag-box mag-box-hover block bg-gradient-to-br from-white via-paper to-paperdark/70 text-ink rounded-2xl p-7 sm:p-10 lg:p-12 border-t-[8px] border-t-sompored">
+           class="mag-box mag-box-hover block bg-gradient-to-br from-white via-paper to-paperdark/70 text-ink rounded-2xl p-6 sm:p-10 lg:p-12 border-t-[8px] border-t-sompored">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div class="space-y-5 flex-1">
               <!-- 正規代理店バッジ -->
@@ -1042,7 +1049,8 @@
               <!-- 見出し＆説明文 -->
               <div class="space-y-2.5 pt-1 border-t-2 border-dashed border-ink/15">
                 <h3 class="font-sans font-black text-2xl sm:text-3xl lg:text-4xl text-ink leading-tight tracking-tight">
-                  損害保険ジャパン株式会社 <span class="text-sompored">正規代理店</span>
+                  <span class="block">損害保険ジャパン株式会社</span>
+                  <span class="block text-sompored mt-0.5">正規代理店</span>
                 </h3>
                 <p class="font-sans text-sm sm:text-base text-ink/80 leading-relaxed max-w-2xl">
                   お車の自動車保険から暮らしの安心までトータルサポート。保険の見直し・新規ご加入・万が一の事故対応まで、地域密着の代理店としてお気軽にご相談ください。
@@ -1065,25 +1073,34 @@
          ========================================================= -->
     <section class="py-16 sm:py-24 bg-paper border-b-2 border-ink">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-        <!-- Instagram 公式バナー -->
+        <!-- Instagram 公式バナー（添付ロゴ画像 Instagram_icon.png 使用） -->
         <a href="https://www.instagram.com/sanarumotors/" target="_blank" rel="noopener noreferrer"
-           class="mag-box mag-box-hover block bg-white rounded-2xl p-6 sm:p-8 text-ink">
+           class="mag-box mag-box-hover block bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] rounded-2xl p-6 sm:p-8 text-white">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div class="flex items-center gap-4 sm:gap-5">
-              <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[3px_3px_0_#141A17]" aria-label="Instagram 公式アイコン">
-                <use href="#instagram-official-icon"></use>
-              </svg>
+            <div class="flex items-center gap-4 sm:gap-6">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-white p-1.5 border-2 border-ink shadow-[3px_3px_0_#141A17] flex items-center justify-center">
+                <img src="./Instagram_icon.png"
+                     alt="Instagram 公式アイコン"
+                     class="w-full h-full object-contain"
+                     onerror="showLogoSvgFallback(this, 'svg-logo-ig-banner')" />
+                <svg id="svg-logo-ig-banner" class="hidden w-full h-full" aria-label="Instagram 公式アイコン">
+                  <use href="#instagram-official-icon"></use>
+                </svg>
+              </div>
               <div>
-                <span class="inline-block bg-gradient-to-r from-[#fd5949] via-[#d6249f] to-[#285AEB] text-white font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded">
+                <span class="inline-block bg-white text-ink border border-ink font-mono text-[10px] sm:text-xs font-bold tracking-widest px-2.5 py-0.5 rounded">
                   OFFICIAL INSTAGRAM
                 </span>
-                <h3 class="font-oswald font-bold text-3xl sm:text-4xl tracking-wide leading-none mt-1.5 text-ink">@sanarumotors</h3>
-                <p class="font-sans text-xs sm:text-sm font-medium text-ink/80 mt-1.5">
+                <h3 class="font-sans font-black text-2xl sm:text-3xl tracking-tight leading-tight mt-1.5 drop-shadow-[2px_2px_0_rgba(20,26,23,0.6)]">
+                  Instagram 公式アカウント
+                </h3>
+                <p class="font-mono font-bold text-sm sm:text-base text-white/95 mt-0.5">@sanarumotors</p>
+                <p class="font-sans text-xs sm:text-sm font-medium text-white/90 mt-1">
                   カスタム事例や日々のガレージ風景を発信中！
                 </p>
               </div>
             </div>
-            <span class="mag-btn bg-gradient-to-r from-[#fd5949] via-[#d6249f] to-[#285AEB] text-white px-6 py-3.5 rounded-xl font-sans font-bold text-xs sm:text-sm shrink-0 self-start sm:self-center">
+            <span class="mag-btn bg-white text-ink hover:bg-mustard px-6 py-3.5 rounded-xl font-sans font-bold text-xs sm:text-sm shrink-0 self-start sm:self-center transition-colors">
               Instagramを見る ↗
             </span>
           </div>
@@ -1140,7 +1157,11 @@
             <div class="flex flex-wrap items-center gap-3 mt-4">
               <a href="https://www.instagram.com/sanarumotors/" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-ink hover:bg-mustard text-xs font-mono font-bold transition-colors">
-                <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#instagram-official-icon"></use></svg>
+                <img src="./Instagram_icon.png"
+                     alt=""
+                     class="w-4 h-4 object-contain shrink-0"
+                     onerror="showLogoSvgFallback(this, 'svg-logo-ig-footer')" />
+                <svg id="svg-logo-ig-footer" class="hidden w-4 h-4 shrink-0" aria-hidden="true"><use href="#instagram-official-icon"></use></svg>
                 <span>Instagram</span>
               </a>
               <a href="https://page.line.me/qmk7487u?openQrModal=true" target="_blank" rel="noopener noreferrer"
