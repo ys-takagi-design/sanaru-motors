@@ -472,36 +472,63 @@
 
           <!-- JS未実行時でも空にならないよう初期HTMLを配置しつつ、JSで最新化 -->
           <ul id="news-list" class="divide-y-2 divide-dashed divide-ink/15">
-            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <div class="flex items-center gap-2.5 shrink-0">
-                <time class="font-mono text-xs font-bold text-ink/70">2026.12.15</time>
-                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-sunset text-paper">休業日</span>
-              </div>
-              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
-                年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。
-              </p>
+            <li>
+              <button type="button" onclick="openNewsModal(0)"
+                      class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <time class="font-mono text-xs font-bold text-ink/70">2026.12.15</time>
+                    <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-sunset text-paper">休業日</span>
+                  </div>
+                  <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
+                    年末年始の休業日および1月の定休日のお知らせ
+                  </p>
+                </div>
+                <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
+                  <span>詳細</span>
+                  <span class="font-mono">→</span>
+                </span>
+              </button>
             </li>
-            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <div class="flex items-center gap-2.5 shrink-0">
-                <time class="font-mono text-xs font-bold text-ink/70">2026.12.01</time>
-                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-forest text-mustard">お知らせ</span>
-              </div>
-              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
-                GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」店頭展示中です！お気軽に見学にお越しください。
-              </p>
+            <li>
+              <button type="button" onclick="openNewsModal(1)"
+                      class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <time class="font-mono text-xs font-bold text-ink/70">2026.12.01</time>
+                    <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-forest text-mustard">お知らせ</span>
+                  </div>
+                  <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
+                    GIWORKSデモカー＆軽キャンパー「ちょいCam」店頭展示中！
+                  </p>
+                </div>
+                <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
+                  <span>詳細</span>
+                  <span class="font-mono">→</span>
+                </span>
+              </button>
             </li>
-            <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <div class="flex items-center gap-2.5 shrink-0">
-                <time class="font-mono text-xs font-bold text-ink/70">2026.11.20</time>
-                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-mustard text-ink">イベント</span>
-              </div>
-              <p class="font-sans text-sm text-ink font-medium leading-relaxed">
-                冬のアウトドア・車中泊カスタム相談会を受付中。LINEから24時間いつでもご予約いただけます。
-              </p>
+            <li>
+              <button type="button" onclick="openNewsModal(2)"
+                      class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <time class="font-mono text-xs font-bold text-ink/70">2026.11.20</time>
+                    <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold bg-mustard text-ink">イベント</span>
+                  </div>
+                  <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
+                    冬のアウトドア・車中泊カスタム相談会を受付中
+                  </p>
+                </div>
+                <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
+                  <span>詳細</span>
+                  <span class="font-mono">→</span>
+                </span>
+              </button>
             </li>
           </ul>
 
-          <!-- 6件以上ある場合のみ表示される「もっと見る／閉じる」ボタン -->
+          <!-- 4件以上ある場合のみ表示される「もっと見る／閉じる」ボタン -->
           <div id="news-more-wrap" class="hidden pt-4 mt-2 border-t-2 border-ink/10 text-center">
             <button type="button" id="news-more-btn" onclick="toggleNewsExpand()"
                     class="mag-btn bg-paperdark text-ink hover:bg-mustard px-5 py-2 rounded-xl font-sans text-xs font-bold transition-colors">
@@ -1138,6 +1165,37 @@
   </footer>
 
   <!-- =========================================================
+       NEWS DETAIL MODAL (新着情報・休業日 本文詳細モーダル)
+       ========================================================= -->
+  <div id="news-modal" onclick="handleBackdropClick(event, 'news-modal')"
+       class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-ink/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl max-h-[85vh] bg-paper border-2 border-ink rounded-2xl overflow-hidden flex flex-col shadow-[8px_8px_0_#D9A02E]">
+      <div class="px-5 py-4 bg-forest text-paper flex items-start justify-between gap-3 border-b-2 border-ink">
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <time id="news-modal-date" class="font-mono text-xs font-bold text-mustard"></time>
+            <span id="news-modal-badge" class="px-2 py-0.5 rounded border border-ink font-sans text-[11px] font-bold"></span>
+          </div>
+          <h3 id="news-modal-title" class="font-sans font-black text-base sm:text-lg leading-snug break-words"></h3>
+        </div>
+        <button type="button" onclick="closeNewsModal()" aria-label="閉じる"
+                class="w-9 h-9 shrink-0 rounded-lg bg-paper text-ink border-2 border-ink font-mono font-bold text-sm flex items-center justify-center hover:bg-sunset hover:text-paper transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div id="news-modal-body" class="font-sans text-sm sm:text-base text-ink/90 leading-relaxed whitespace-pre-line break-words"></div>
+        <div class="flex items-center justify-end pt-4 border-t-2 border-dashed border-ink/15">
+          <button type="button" onclick="closeNewsModal()"
+                  class="mag-btn bg-paperdark text-ink hover:bg-mustard px-5 py-2 rounded-xl font-sans font-bold text-xs sm:text-sm transition-colors">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        PRODUCT MODAL (GIWORKS & ちょいCam 拡大写真＆詳細モーダル)
        ========================================================= -->
   <div id="product-modal" onclick="handleBackdropClick(event, 'product-modal')"
@@ -1211,21 +1269,24 @@
       {
         date: "2026.12.15",
         category: "休業日",
-        text: "年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。"
+        title: "年末年始の休業日および1月の定休日のお知らせ",
+        body: "平素より有限会社サナルモータースをご利用いただきありがとうございます。\n年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。\n休業期間中のお問い合わせは公式LINEより24時間受け付けております。"
       },
       {
         date: "2026.12.01",
         category: "お知らせ",
-        text: "GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」店頭展示中です！お気軽に見学にお越しください。"
+        title: "GIWORKSデモカー＆軽キャンパー「ちょいCam」店頭展示中！",
+        body: "GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」を店頭にて展示中です！\n実際の広さや設営の手軽さをご体感いただけますので、ぜひお気軽に見学にお越しください。"
       },
       {
         date: "2026.11.20",
         category: "イベント",
-        text: "冬のアウトドア・車中泊カスタム相談会を受付中。LINEから24時間いつでもご予約いただけます。"
+        title: "冬のアウトドア・車中泊カスタム相談会を受付中",
+        body: "冬のアウトドア・車中泊カスタム相談会を受付中です。\nベース車探しからルーフテント・軽キャンパー架装、車検適合のご相談まで、整備士が丁寧にご案内いたします。\nLINEから24時間いつでもご予約いただけます。"
       }
     ];
 
-    const NEWS_INITIAL_LIMIT = 5;
+    const NEWS_INITIAL_LIMIT = 3;
     let allNewsItems = DEFAULT_NEWS_ITEMS;
     let isNewsExpanded = false;
 
@@ -1241,6 +1302,24 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    // 本文内のURLを安全なクリック可能リンクへ変換
+    function formatModalBodyHtml(text) {
+      const escaped = escapeHtml(text || "");
+      return escaped.replace(
+        /(https?:\/\/[^\s<>"']+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-sunset font-bold underline hover:text-forest break-all">$1</a>'
+      );
+    }
+
+    // タイトル列がない場合は、本文の1行目から見出しを自動生成
+    function extractTitleFromBody(body) {
+      const firstLine = String(body || "")
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .find(line => line.length > 0) || "お知らせ";
+      return firstLine.length > 36 ? firstLine.slice(0, 36) + "…" : firstLine;
     }
 
     // 改行やカンマを含むLINE文章にも対応するRFC 4180準拠CSVパーサー
@@ -1323,15 +1402,26 @@
         ? allNewsItems
         : allNewsItems.slice(0, NEWS_INITIAL_LIMIT);
 
-      listEl.innerHTML = visibleItems.map(item => `
-        <li class="py-3.5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
-          <div class="flex items-center gap-2.5 shrink-0 sm:pt-0.5">
-            <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
-            <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}">
-              ${escapeHtml(item.category)}
+      listEl.innerHTML = visibleItems.map((item, idx) => `
+        <li>
+          <button type="button" onclick="openNewsModal(${idx})"
+                  class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+              <div class="flex items-center gap-2.5 shrink-0">
+                <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
+                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}">
+                  ${escapeHtml(item.category)}
+                </span>
+              </div>
+              <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
+                ${escapeHtml(item.title)}
+              </p>
+            </div>
+            <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
+              <span>詳細</span>
+              <span class="font-mono">→</span>
             </span>
-          </div>
-          <p class="font-sans text-sm text-ink font-medium leading-relaxed whitespace-pre-line break-words">${escapeHtml(item.text)}</p>
+          </button>
         </li>
       `).join("");
 
@@ -1345,6 +1435,31 @@
           moreWrap.classList.add("hidden");
         }
       }
+    }
+
+    function openNewsModal(index) {
+      const item = allNewsItems[index];
+      if (!item) return;
+
+      document.getElementById("news-modal-date").textContent = item.date;
+      const badgeEl = document.getElementById("news-modal-badge");
+      badgeEl.textContent = item.category;
+      badgeEl.className = `px-2 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}`;
+      document.getElementById("news-modal-title").textContent = item.title;
+      document.getElementById("news-modal-body").innerHTML = formatModalBodyHtml(item.body || item.title);
+
+      const modal = document.getElementById("news-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById("news-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     function toggleNewsExpand() {
@@ -1371,24 +1486,31 @@
           return;
         }
 
-        // ヘッダー名から列位置を柔軟に判定（標準: 0=タイムスタンプ, 1=種別, 2=掲載する内容）
+        // ヘッダー名から列位置を柔軟に判定（タイトル列の有無どちらにも対応）
         const headers = rows[0].map(h => h.trim());
         let dateIdx = 0;
         let catIdx = 1;
+        let titleIdx = -1;
         let textIdx = 2;
         headers.forEach((h, idx) => {
           if (h.includes("タイムスタンプ") || h.includes("日付")) dateIdx = idx;
           else if (h.includes("種別") || h.includes("カテゴリ")) catIdx = idx;
+          else if (h.includes("タイトル") || h.includes("件名") || h.includes("見出し")) titleIdx = idx;
           else if (h.includes("内容") || h.includes("本文") || h.includes("お知らせ")) textIdx = idx;
         });
 
         const parsed = rows.slice(1)
-          .map(cols => ({
-            date: formatNewsDate(cols[dateIdx]),
-            category: (cols[catIdx] || "").trim() || "お知らせ",
-            text: (cols[textIdx] || "").trim()
-          }))
-          .filter(item => item.text);
+          .map(cols => {
+            const rawBody = (cols[textIdx] || "").trim();
+            const rawTitle = titleIdx >= 0 ? (cols[titleIdx] || "").trim() : "";
+            return {
+              date: formatNewsDate(cols[dateIdx]),
+              category: (cols[catIdx] || "").trim() || "お知らせ",
+              title: rawTitle || extractTitleFromBody(rawBody),
+              body: rawBody || rawTitle
+            };
+          })
+          .filter(item => item.title || item.body);
 
         // 新しい投稿が上に来るように逆順表示
         renderNews(parsed.length > 0 ? parsed.reverse() : DEFAULT_NEWS_ITEMS);
@@ -1588,6 +1710,7 @@
 
     function handleBackdropClick(event, modalId) {
       if (event.target.id === modalId) {
+        if (modalId === 'news-modal') closeNewsModal();
         if (modalId === 'pdf-modal') closePdfModal();
         if (modalId === 'product-modal') closeProductModal();
       }
@@ -1595,6 +1718,7 @@
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
+        closeNewsModal();
         closePdfModal();
         closeProductModal();
       }
