@@ -151,6 +151,18 @@
         document.addEventListener('DOMContentLoaded', revealSvg, { once: true });
       }
     };
+
+    // 商品画像などの複数候補フォールバック処理（半角英数字名 → 拡張子違い → 旧日本語名 → プレースホルダー）
+    window.handleImageFallback = function (imgEl, candidates) {
+      if (!imgEl || !Array.isArray(candidates)) return;
+      const nextIndex = Number(imgEl.dataset.fallbackIdx || 0);
+      if (nextIndex < candidates.length) {
+        imgEl.dataset.fallbackIdx = String(nextIndex + 1);
+        imgEl.src = encodeURI(candidates[nextIndex]);
+      } else {
+        imgEl.onerror = null;
+      }
+    };
   </script>
 </head>
 <body class="bg-paper text-ink paper-grain selection:bg-mustard selection:text-ink">
@@ -599,10 +611,10 @@
           <article class="group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink cursor-pointer"
                  onclick="openProductModal('gi-a13')">
-              <img src="./グレー オレンジ モダン セール Instagram投稿 (8).png"
+              <img src="./gi-a13.png"
                    alt="GIWORKS GI-A1.3 ルーフトップテント"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.3';" />
+                   onerror="handleImageFallback(this, ['./gi-a13.jpg', './gi-a13.jpeg', './グレー オレンジ モダン セール Instagram投稿 (8).png', 'https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.3'])" />
               <span class="absolute top-3 left-3 bg-sunset text-paper border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 HARD SHELL TENT
               </span>
@@ -632,10 +644,10 @@
           <article class="group bg-paper text-ink rounded-2xl border-2 border-ink shadow-[6px_6px_0_#D9A02E] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#545454] border-b-2 border-ink cursor-pointer"
                  onclick="openProductModal('gi-a128')">
-              <img src="./グレー オレンジ モダン セール Instagram投稿 (6).png"
+              <img src="./gi-a128.png"
                    alt="GIWORKS GI-A1.28 ルーフトップテント＆オーニング"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.28';" />
+                   onerror="handleImageFallback(this, ['./gi-a128.jpg', './gi-a128.jpeg', './グレー オレンジ モダン セール Instagram投稿 (6).png', 'https://placehold.co/800x1000/545454/FAF6EE?text=GIWORKS+GI-A1.28'])" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-mono text-[11px] font-bold">
                 AWNING &amp; TENT
               </span>
@@ -693,10 +705,10 @@
           <article class="group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#2A0E2E] border-b-2 border-ink cursor-pointer"
                  onclick="openProductModal('choicam-yutaka')">
-              <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (4).png"
+              <img src="./choicam-yutaka.png"
                    alt="ちょいCam 豊（ゆたか）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/2A0E2E/FAF6EE?text=choiCam+YUTAKA';" />
+                   onerror="handleImageFallback(this, ['./choicam-yutaka.jpg', './choicam-yutaka.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (4).png', 'https://placehold.co/800x1000/2A0E2E/FAF6EE?text=choiCam+YUTAKA'])" />
               <span class="absolute top-3 left-3 bg-forest text-paper border-2 border-paper px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 最上位フル装備モデル
               </span>
@@ -729,10 +741,10 @@
           <article class="group mag-box mag-box-hover bg-paperdark rounded-2xl overflow-hidden flex flex-col">
             <div class="relative aspect-[4/5] overflow-hidden bg-[#6E45E2] border-b-2 border-ink cursor-pointer"
                  onclick="openProductModal('choicam-ayumu')">
-              <img src="./グレー オレンジ モダン セール Instagram投稿 - 2 (3).png"
+              <img src="./choicam-ayumu.png"
                    alt="ちょいCam 歩（あゆみ）"
                    class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
-                   onerror="this.onerror=null; this.src='https://placehold.co/800x1000/6E45E2/FAF6EE?text=choiCam+AYUMU';" />
+                   onerror="handleImageFallback(this, ['./choicam-ayumu.jpg', './choicam-ayumu.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (3).png', 'https://placehold.co/800x1000/6E45E2/FAF6EE?text=choiCam+AYUMU'])" />
               <span class="absolute top-3 left-3 bg-mustard text-ink border-2 border-ink px-2.5 py-1 rounded-md font-sans text-[11px] font-bold">
                 シンプル＆広々空間
               </span>
@@ -1399,28 +1411,32 @@
       'gi-a13': {
         brand: 'GIWORKS // OFFICIAL DEALER',
         title: 'GI-A1.3 ルーフトップテント',
-        img: './グレー オレンジ モダン セール Instagram投稿 (8).png',
+        img: './gi-a13.png',
+        fallbacks: ['./gi-a13.jpg', './gi-a13.jpeg', './グレー オレンジ モダン セール Instagram投稿 (8).png'],
         desc: 'ハードシェル最薄クラス14cm、設営約1分、大人2名対応。ジムニー専用マウントにも対応する新型フラッグシップモデル。店頭デモカーにて実物をご覧いただけます。',
         url: 'https://www.giwork-s.com/'
       },
       'gi-a128': {
         brand: 'GIWORKS // OFFICIAL DEALER',
         title: 'GI-A1.28 ルーフトップテント＆オーニング',
-        img: './グレー オレンジ モダン セール Instagram投稿 (6).png',
+        img: './gi-a128.png',
+        fallbacks: ['./gi-a128.jpg', './gi-a128.jpeg', './グレー オレンジ モダン セール Instagram投稿 (6).png'],
         desc: '高純度アルミ合金シェルの軽量タフ設計。270度サイドオーニング展開にも対応し、街乗りとフィールドを自在に繋ぎます。取付・構造相談も整備士にお任せください。',
         url: 'https://www.giwork-s.com/'
       },
       'choicam-yutaka': {
         brand: 'ちょいCam // KEI CAMPERVAN',
         title: 'ちょいCam 豊（ゆたか）',
-        img: './グレー オレンジ モダン セール Instagram投稿 - 2 (4).png',
+        img: './choicam-yutaka.png',
+        fallbacks: ['./choicam-yutaka.jpg', './choicam-yutaka.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (4).png'],
         desc: '三河の家具職人が手掛けた最上位フル装備モデル。大容量収納キャビネット＆テーブル＆全面フラットベッドで、軽自動車とは思えない快適な車中泊旅を叶えます。',
         url: 'https://choi-cam.com/lineup/yutaka/'
       },
       'choicam-ayumu': {
         brand: 'ちょいCam // KEI CAMPERVAN',
         title: 'ちょいCam 歩（あゆみ）',
-        img: './グレー オレンジ モダン セール Instagram投稿 - 2 (3).png',
+        img: './choicam-ayumu.png',
+        fallbacks: ['./choicam-ayumu.jpg', './choicam-ayumu.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (3).png'],
         desc: '必要十分な装備をコンパクトに凝縮。日常使いのお買い物から週末の車中泊旅まで軽快にこなす頼もしい相棒です。ベース車両選びから架装まで一貫対応します。',
         url: 'https://choi-cam.com/lineup/ayumu/'
       }
@@ -1432,9 +1448,13 @@
       document.getElementById('product-modal-brand').textContent = data.brand;
       document.getElementById('product-modal-title').textContent = data.title;
       const imgEl = document.getElementById('product-modal-img');
+      imgEl.dataset.fallbackIdx = '0';
+      const fallbackList = [
+        ...(data.fallbacks || []),
+        'https://placehold.co/800x1000/133224/FAF6EE?text=' + encodeURIComponent(data.title)
+      ];
       imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = 'https://placehold.co/800x1000/133224/FAF6EE?text=' + encodeURIComponent(data.title);
+        handleImageFallback(this, fallbackList);
       };
       imgEl.src = data.img;
       imgEl.alt = data.title;
