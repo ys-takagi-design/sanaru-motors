@@ -500,83 +500,13 @@
               </p>
             </li>
           </ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         4. 01 / PHILOSOPHY (方眼グリッド背景・店内写真2枚)
-         ========================================================= -->
-    <section id="philosophy" class="py-16 sm:py-24 border-b-2 border-ink graph-grid">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 mb-12 border-b-2 border-ink">
-          <div>
-            <span class="font-mono text-xs font-bold text-sunset tracking-widest block mb-1">FEATURE 01 // OUR ROOTS</span>
-            <h2 class="font-poster text-5xl sm:text-6xl tracking-wide text-ink leading-none">01 / PHILOSOPHY</h2>
-          </div>
-          <span class="font-sans font-bold text-sm sm:text-base text-forest">1976年（昭和51年）創業・浜松市佐鳴台</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left: 創業ストーリー -->
-          <div class="lg:col-span-6 space-y-6">
-            <h3 class="font-sans font-black text-2xl sm:text-3xl leading-snug text-ink">
-              確かな整備技術 × 外遊びのワクワク感。<br />
-              <span class="bg-mustard/75 px-2 py-0.5 rounded">人生を楽しむ“秘密基地”</span>をつくる整備工場。
-            </h3>
-
-            <div class="space-y-4 font-sans text-sm sm:text-base text-ink/85 leading-relaxed">
-              <p>
-                1976年（昭和51年）の創業以来、地元・浜松市佐鳴台で地域のカーライフを支え続けてきた有限会社サナルモータース。スズキ副代理店としての実績と民間車検工場を完備し、国家資格整備士が一台一台と誠実に向き合っています。
-              </p>
-              <p>
-                車の構造や安全基準を知り尽くした整備士だからこそ、GIWORKSルーフトップテントや軽キャンパー「ちょいCam」などのアウトドアカスタムも、車検適合・安心施工でお任せいただけます。「楽しいを探そう。」を合言葉に、日常の安全から週末の冒険まで伴走します。
-              </p>
-            </div>
-
-            <div class="grid grid-cols-3 gap-3 pt-2">
-              <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
-                <span class="block font-mono text-[10px] text-ink/65">創業</span>
-                <span class="block font-poster text-3xl text-ink mt-0.5">1976</span>
-              </div>
-              <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
-                <span class="block font-mono text-[10px] text-ink/65">スズキ副代理店</span>
-                <span class="block font-sans font-black text-sm sm:text-base text-forest mt-1.5">民間車検完備</span>
-              </div>
-              <div class="mag-box bg-paper rounded-xl p-3.5 text-center">
-                <span class="block font-mono text-[10px] text-ink/65">アウトドア</span>
-                <span class="block font-sans font-black text-sm sm:text-base text-sunset mt-1.5">カスタム施工</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: 店内写真2枚（マガジン見開き風レイアウト） -->
-          <div class="lg:col-span-6 relative pb-12 sm:pb-14">
-            <div class="mag-box mag-box-hover rounded-2xl overflow-hidden bg-forest p-2.5">
-              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-paperdark border border-ink/30">
-                <img src="./JPEG画像(3).jpeg"
-                     alt="青空天井と丸太の柱があるサナルモータース店内吹き抜け"
-                     class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                     onerror="this.onerror=null; this.src='https://placehold.co/1200x900/133224/FAF6EE?text=SANARU+MOTORS+INTERIOR';" />
-              </div>
-              <div class="pt-3 pb-1 px-2 flex items-center justify-between text-paper font-mono text-[11px]">
-                <span>SANARU MOTORS // SHOWROOM</span>
-                <span class="text-mustard font-bold">SINCE 1976</span>
-              </div>
-            </div>
-
-            <!-- 重なりサブ写真：木壁のSANARU・MT看板アップ -->
-            <div class="absolute bottom-0 right-2 sm:right-5 w-44 sm:w-56 bg-paper border-2 border-ink rounded-xl p-1.5 pb-3 shadow-[6px_6px_0_#141A17] rotate-2 hover:rotate-0 transition-transform duration-300 z-10">
-              <div class="aspect-[4/3] rounded-lg overflow-hidden border border-ink/30 bg-paperdark">
-                <img src="./JPEG画像 (1).jpeg"
-                     alt="丸太壁に掛かったSANARU・MTオレンジ看板アップ"
-                     class="w-full h-full object-cover object-center"
-                     onerror="this.onerror=null; this.src='https://placehold.co/800x600/E85D1A/141A17?text=SANARU+MT+SIGN';" />
-              </div>
-              <p class="mt-1.5 text-center font-mono text-[10px] font-bold text-ink tracking-wider">
-                ORIGINAL SIGN // 1976
-              </p>
-            </div>
+          <!-- 6件以上ある場合のみ表示される「もっと見る／閉じる」ボタン -->
+          <div id="news-more-wrap" class="hidden pt-4 mt-2 border-t-2 border-ink/10 text-center">
+            <button type="button" id="news-more-btn" onclick="toggleNewsExpand()"
+                    class="mag-btn bg-paperdark text-ink hover:bg-mustard px-5 py-2 rounded-xl font-sans text-xs font-bold transition-colors">
+              もっと見る ▼
+            </button>
           </div>
         </div>
       </div>
@@ -1274,8 +1204,8 @@
     /* ---------------------------------------------------------
        1. Googleスプレッドシート CSV自動連携（新着情報・休業日）
        --------------------------------------------------------- */
-    // スプレッドシートを「ウェブに公開（CSV）」したURLをここに貼ると自動更新されます
-    const NEWS_SHEET_CSV_URL = "";
+    // スプレッドシートを「ウェブに公開（CSV）」したURL
+    const NEWS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQuWa6-XR5bv6vTbcyHPGu6TDUHYPWB-7dyjfHR5FglIDQcjtG2NeYeSD-Yns1bTaPBfwu7bW3ROOQx/pub?gid=110656503&single=true&output=csv";
 
     const DEFAULT_NEWS_ITEMS = [
       {
@@ -1295,6 +1225,10 @@
       }
     ];
 
+    const NEWS_INITIAL_LIMIT = 5;
+    let allNewsItems = DEFAULT_NEWS_ITEMS;
+    let isNewsExpanded = false;
+
     function getCategoryBadgeClass(category) {
       if (category.includes("休業")) return "bg-sunset text-paper";
       if (category.includes("イベント")) return "bg-mustard text-ink";
@@ -1309,22 +1243,113 @@
         .replace(/"/g, "&quot;");
     }
 
+    // 改行やカンマを含むLINE文章にも対応するRFC 4180準拠CSVパーサー
+    function parseCsv(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    // Googleフォームのタイムスタンプ（例: 2026/12/15 15:10:00）を 2026.12.15 形式へ整形
+    function formatNewsDate(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return "";
+
+      const ymd = str.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})/);
+      if (ymd) {
+        return `${ymd[1]}.${ymd[2].padStart(2, "0")}.${ymd[3].padStart(2, "0")}`;
+      }
+
+      const mdy = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (mdy) {
+        return `${mdy[3]}.${mdy[1].padStart(2, "0")}.${mdy[2].padStart(2, "0")}`;
+      }
+
+      return str;
+    }
+
     function renderNews(items) {
+      allNewsItems = Array.isArray(items) && items.length > 0 ? items : DEFAULT_NEWS_ITEMS;
       const listEl = document.getElementById("news-list");
+      const moreWrap = document.getElementById("news-more-wrap");
+      const moreBtn = document.getElementById("news-more-btn");
       if (!listEl) return;
-      listEl.innerHTML = items.map(item => `
-        <li class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <div class="flex items-center gap-2.5 shrink-0">
+
+      const visibleItems = isNewsExpanded
+        ? allNewsItems
+        : allNewsItems.slice(0, NEWS_INITIAL_LIMIT);
+
+      listEl.innerHTML = visibleItems.map(item => `
+        <li class="py-3.5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+          <div class="flex items-center gap-2.5 shrink-0 sm:pt-0.5">
             <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
             <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}">
               ${escapeHtml(item.category)}
             </span>
           </div>
-          <p class="font-sans text-sm text-ink font-medium leading-relaxed">
-            ${escapeHtml(item.text)}
-          </p>
+          <p class="font-sans text-sm text-ink font-medium leading-relaxed whitespace-pre-line break-words">${escapeHtml(item.text)}</p>
         </li>
       `).join("");
+
+      if (moreWrap && moreBtn) {
+        if (allNewsItems.length > NEWS_INITIAL_LIMIT) {
+          moreWrap.classList.remove("hidden");
+          moreBtn.textContent = isNewsExpanded
+            ? "閉じる ▲"
+            : `もっと見る（全${allNewsItems.length}件） ▼`;
+        } else {
+          moreWrap.classList.add("hidden");
+        }
+      }
+    }
+
+    function toggleNewsExpand() {
+      isNewsExpanded = !isNewsExpanded;
+      renderNews(allNewsItems);
     }
 
     async function loadNewsFromSheet() {
@@ -1333,20 +1358,39 @@
         return;
       }
       try {
-        const res = await fetch(NEWS_SHEET_CSV_URL);
+        // ブラウザキャッシュを避けて最新データを取得
+        const separator = NEWS_SHEET_CSV_URL.includes("?") ? "&" : "?";
+        const fetchUrl = `${NEWS_SHEET_CSV_URL}${separator}_t=${Date.now()}`;
+        const res = await fetch(fetchUrl);
         if (!res.ok) throw new Error("CSV fetch failed");
+
         const csvText = await res.text();
-        const rows = csvText.trim().split(/\r?\n/).slice(1);
-        const parsed = rows
-          .map(row => {
-            const cols = row.split(",").map(c => c.replace(/^"|"$/g, "").trim());
-            return {
-              date: cols[0] || "",
-              category: cols[1] || "お知らせ",
-              text: cols[2] || ""
-            };
-          })
+        const rows = parseCsv(csvText);
+        if (rows.length <= 1) {
+          renderNews(DEFAULT_NEWS_ITEMS);
+          return;
+        }
+
+        // ヘッダー名から列位置を柔軟に判定（標準: 0=タイムスタンプ, 1=種別, 2=掲載する内容）
+        const headers = rows[0].map(h => h.trim());
+        let dateIdx = 0;
+        let catIdx = 1;
+        let textIdx = 2;
+        headers.forEach((h, idx) => {
+          if (h.includes("タイムスタンプ") || h.includes("日付")) dateIdx = idx;
+          else if (h.includes("種別") || h.includes("カテゴリ")) catIdx = idx;
+          else if (h.includes("内容") || h.includes("本文") || h.includes("お知らせ")) textIdx = idx;
+        });
+
+        const parsed = rows.slice(1)
+          .map(cols => ({
+            date: formatNewsDate(cols[dateIdx]),
+            category: (cols[catIdx] || "").trim() || "お知らせ",
+            text: (cols[textIdx] || "").trim()
+          }))
           .filter(item => item.text);
+
+        // 新しい投稿が上に来るように逆順表示
         renderNews(parsed.length > 0 ? parsed.reverse() : DEFAULT_NEWS_ITEMS);
       } catch (err) {
         console.warn("NEWS CSV fallback:", err);
