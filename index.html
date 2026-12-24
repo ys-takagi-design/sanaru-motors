@@ -1630,4 +1630,147 @@
         desc: '高純度アルミ合金シェルの軽量タフ設計。270度サイドオーニング展開にも対応し、街乗りとフィールドを自在に繋ぎます。取付・構造相談も整備士にお任せください。',
         url: 'https://www.giwork-s.com/'
       },
-// ... existing code ... -->
+      'choicam-yutaka': {
+        brand: 'ちょいCam // KEI CAMPERVAN DEALER',
+        title: 'ちょいCam 豊（ゆたか）',
+        img: './choicam-yutaka.png',
+        fallbacks: ['./choicam-yutaka.jpg', './choicam-yutaka.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (4).png'],
+        desc: '三河の家具職人が手掛けた最上位フル装備モデル。大容量収納キャビネット＆テーブル＆全面フラットベッドで快適な旅を叶えます。',
+        url: 'https://choi-cam.com/lineup/yutaka_suzuki/'
+      },
+      'choicam-ayumu': {
+        brand: 'ちょいCam // KEI CAMPERVAN DEALER',
+        title: 'ちょいCam 歩（あゆみ）',
+        img: './choicam-ayumu.png',
+        fallbacks: ['./choicam-ayumu.jpg', './choicam-ayumu.jpeg', './グレー オレンジ モダン セール Instagram投稿 - 2 (3).png'],
+        desc: '必要十分な装備をコンパクトに凝縮。日常使いのお買い物から週末の車中泊旅まで軽快にこなす頼もしい相棒です。',
+        url: 'https://choi-cam.com/lineup/ayumi_suzuki/'
+      }
+    };
+
+    function openProductModal(productKey) {
+      const data = PRODUCT_DATA[productKey];
+      if (!data) return;
+
+      document.getElementById("product-modal-brand").textContent = data.brand;
+      document.getElementById("product-modal-title").textContent = data.title;
+      document.getElementById("product-modal-desc").textContent = data.desc;
+      document.getElementById("product-modal-link").href = data.url;
+
+      const imgEl = document.getElementById("product-modal-img");
+      imgEl.dataset.fallbackIdx = "0";
+      imgEl.alt = data.title;
+      imgEl.onerror = function () {
+        handleImageFallback(imgEl, data.fallbacks || []);
+      };
+      imgEl.src = data.img;
+
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("product-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    /* ---------------------------------------------------------
+       6. PDFビューワーモーダル（スペース揺れ自動検出対応）
+       --------------------------------------------------------- */
+    const PDF_DOCS = {
+      fd: {
+        title: "FD宣言（お客さま本位の業務運営方針）",
+        candidates: [
+          "./FD宣言（有限会社サナルモータース）.pdf",
+          "./FD宣言（有限会社サナルモータース） .pdf"
+        ]
+      },
+      kanyu: {
+        title: "勧誘方針（金融商品販売法に基づく方針）",
+        candidates: [
+          "./勧誘方針（有限会社サナルモータース）.pdf",
+          "./勧誘方針（有限会社サナルモータース） .pdf"
+        ]
+      },
+      privacy: {
+        title: "プライバシーポリシー（個人情報保護方針）",
+        candidates: [
+          "./プライバシーポリシー（有限会社サナルモータース）.pdf",
+          "./プライバシーポリシー（有限会社サナルモータース） .pdf"
+        ]
+      },
+      regulation: {
+        title: "個人情報の保護に関する規程",
+        candidates: [
+          "./個人情報の保護に関する規程（有限会社サナルモータース）.pdf",
+          "./個人情報の保護に関する規程（有限会社サナルモータース） .pdf"
+        ]
+      }
+    };
+
+    async function resolveAvailablePdfUrl(candidates) {
+      for (const path of candidates) {
+        const encoded = encodeURI(path);
+        try {
+          const res = await fetch(encoded, { method: "HEAD" });
+          if (res.ok) return encoded;
+        } catch (e) {
+          // ネットワーク環境等によりHEADが失敗した場合は次の候補を確認
+        }
+      }
+      return encodeURI(candidates[0]);
+    }
+
+    async function openPdfModalByKey(docKey) {
+      const doc = PDF_DOCS[docKey];
+      if (!doc) return;
+
+      document.getElementById("pdf-modal-title").textContent = doc.title;
+      const modal = document.getElementById("pdf-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      const resolvedUrl = await resolveAvailablePdfUrl(doc.candidates);
+      document.getElementById("pdf-modal-external").href = resolvedUrl;
+      document.getElementById("pdf-modal-iframe").src = resolvedUrl;
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById("pdf-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("pdf-modal-iframe").src = "";
+      document.body.style.overflow = "";
+    }
+
+    /* ---------------------------------------------------------
+       7. モーダル共通（背景クリック・ESCキーで閉じる）＆初期化
+       --------------------------------------------------------- */
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id !== modalId) return;
+      if (modalId === "news-modal") closeNewsModal();
+      else if (modalId === "product-modal") closeProductModal();
+      else if (modalId === "pdf-modal") closePdfModal();
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeNewsModal();
+        closeProductModal();
+        closePdfModal();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadNewsFromSheet();
+    });
+  </script>
+</body>
+</html>
