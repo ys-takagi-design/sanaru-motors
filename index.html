@@ -1289,7 +1289,10 @@
           </button>
         </div>
       </div>
-      <div class="flex-1 bg-white">
+      <div class="relative flex-1 bg-white">
+        <div id="pdf-modal-status" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-paper text-ink">
+          <p id="pdf-modal-status-text" class="font-sans font-bold text-sm sm:text-base"></p>
+        </div>
         <iframe id="pdf-modal-iframe" src="" title="PDFドキュメントプレビュー" class="w-full h-full border-0"></iframe>
       </div>
     </div>
@@ -1300,9 +1303,9 @@
        ========================================================= -->
   <script>
     /* ---------------------------------------------------------
-       1. Googleスプレッドシート CSV自動連携（新着情報・休業日）
+       1. 新着情報・休業日（GoogleスプレッドシートCSV自動連携＆詳細モーダル）
        --------------------------------------------------------- */
-    // スプレッドシートを「ウェブに公開（CSV）」したURL
+    // Googleスプレッドシートを「ウェブに公開（CSV）」したURLをここに設定すると自動反映されます
     const NEWS_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQuWa6-XR5bv6vTbcyHPGu6TDUHYPWB-7dyjfHR5FglIDQcjtG2NeYeSD-Yns1bTaPBfwu7bW3ROOQx/pub?gid=110656503&single=true&output=csv";
 
     const DEFAULT_NEWS_ITEMS = [
@@ -1310,125 +1313,104 @@
         date: "2026.12.15",
         category: "休業日",
         title: "年末年始の休業日および1月の定休日のお知らせ",
-        body: "平素より有限会社サナルモータースをご利用いただきありがとうございます。\n年末年始の休業日および1月の日曜・祝日定休日のご案内を公式LINEにて配信しました。\n休業期間中のお問い合わせは公式LINEより24時間受け付けております。"
+        body: "平素より有限会社サナルモータースをご愛顧いただき誠にありがとうございます。\n年末年始の休業日および1月の定休日については、お電話または公式LINEよりお気軽にお問い合わせください。"
       },
       {
         date: "2026.12.01",
         category: "お知らせ",
         title: "GIWORKSデモカー＆軽キャンパー「ちょいCam」店頭展示中！",
-        body: "GIWORKS ルーフトップテント搭載デモカー＆軽キャンパー「ちょいCam」を店頭にて展示中です！\n実際の広さや設営の手軽さをご体感いただけますので、ぜひお気軽に見学にお越しください。"
+        body: "GIWORKSルーフトップテント搭載デモカーおよび軽キャンパー「ちょいCam」を店頭にて展示しております。\n実際にご覧いただけますので、ご来店の際はお気軽にお声がけください。"
       },
       {
         date: "2026.11.20",
         category: "イベント",
         title: "冬のアウトドア・車中泊カスタム相談会を受付中",
-        body: "冬のアウトドア・車中泊カスタム相談会を受付中です。\nベース車探しからルーフテント・軽キャンパー架装、車検適合のご相談まで、整備士が丁寧にご案内いたします。\nLINEから24時間いつでもご予約いただけます。"
+        body: "ルーフトップテントや軽キャンパー架装、車中泊カスタムのご相談を随時受け付けております。\n公式LINEから24時間お問い合わせいただけます。"
       }
     ];
 
-    const NEWS_INITIAL_LIMIT = 3;
-    let allNewsItems = DEFAULT_NEWS_ITEMS;
+    const INITIAL_NEWS_COUNT = 3;
+    let allNewsItems = [...DEFAULT_NEWS_ITEMS];
     let isNewsExpanded = false;
 
-    function getCategoryBadgeClass(category) {
-      if (category.includes("休業")) return "bg-sunset text-paper";
-      if (category.includes("イベント")) return "bg-mustard text-ink";
-      return "bg-forest text-mustard";
-    }
-
     function escapeHtml(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    // 本文内のURLを安全なクリック可能リンクへ変換
-    function formatModalBodyHtml(text) {
-      const escaped = escapeHtml(text || "");
-      return escaped.replace(
-        /(https?:\/\/[^\s<>"']+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-sunset font-bold underline hover:text-forest break-all">$1</a>'
-      );
+    function getCategoryBadgeClass(category) {
+      if (category.includes("休業") || category.includes("重要")) {
+        return "bg-sunset text-paper";
+      }
+      if (category.includes("イベント") || category.includes("キャンペーン")) {
+        return "bg-mustard text-ink";
+      }
+      return "bg-forest text-mustard";
     }
 
-    // タイトル列がない場合は、本文の1行目から見出しを自動生成
-    function extractTitleFromBody(body) {
-      const firstLine = String(body || "")
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .find(line => line.length > 0) || "お知らせ";
-      return firstLine.length > 36 ? firstLine.slice(0, 36) + "…" : firstLine;
-    }
-
-    // 改行やカンマを含むLINE文章にも対応するRFC 4180準拠CSVパーサー
-    function parseCsv(csvText) {
+    function parseCsv(text) {
       const rows = [];
       let row = [];
-      let field = "";
+      let cell = "";
       let inQuotes = false;
-
-      for (let i = 0; i < csvText.length; i++) {
-        const ch = csvText[i];
-        const next = csvText[i + 1];
-
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
         if (inQuotes) {
           if (ch === '"' && next === '"') {
-            field += '"';
+            cell += '"';
             i++;
           } else if (ch === '"') {
             inQuotes = false;
           } else {
-            field += ch;
+            cell += ch;
           }
         } else {
           if (ch === '"') {
             inQuotes = true;
           } else if (ch === ",") {
-            row.push(field);
-            field = "";
+            row.push(cell);
+            cell = "";
           } else if (ch === "\r" && next === "\n") {
-            row.push(field);
+            row.push(cell);
             rows.push(row);
             row = [];
-            field = "";
+            cell = "";
             i++;
           } else if (ch === "\n" || ch === "\r") {
-            row.push(field);
+            row.push(cell);
             rows.push(row);
             row = [];
-            field = "";
+            cell = "";
           } else {
-            field += ch;
+            cell += ch;
           }
         }
       }
-
-      if (field.length > 0 || row.length > 0) {
-        row.push(field);
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
         rows.push(row);
       }
-
       return rows;
     }
 
-    // Googleフォームのタイムスタンプ（例: 2026/12/15 15:10:00）を 2026.12.15 形式へ整形
     function formatNewsDate(raw) {
-      const str = String(raw || "").trim();
-      if (!str) return "";
-
-      const ymd = str.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})/);
-      if (ymd) {
-        return `${ymd[1]}.${ymd[2].padStart(2, "0")}.${ymd[3].padStart(2, "0")}`;
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const match = s.match(/(\d{4})[\/\-年.](\d{1,2})[\/\-月.](\d{1,2})/);
+      if (match) {
+        return `${match[1]}.${match[2].padStart(2, "0")}.${match[3].padStart(2, "0")}`;
       }
+      return s;
+    }
 
-      const mdy = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      if (mdy) {
-        return `${mdy[3]}.${mdy[1].padStart(2, "0")}.${mdy[2].padStart(2, "0")}`;
-      }
-
-      return str;
+    function extractTitleFromBody(body) {
+      const firstLine = String(body || "").split(/\r?\n/).find(line => line.trim()) || "";
+      return firstLine.length > 40 ? firstLine.slice(0, 40) + "…" : firstLine;
     }
 
     function renderNews(items) {
@@ -1438,39 +1420,37 @@
       const moreBtn = document.getElementById("news-more-btn");
       if (!listEl) return;
 
-      const visibleItems = isNewsExpanded
-        ? allNewsItems
-        : allNewsItems.slice(0, NEWS_INITIAL_LIMIT);
+      const visibleCount = isNewsExpanded ? allNewsItems.length : Math.min(INITIAL_NEWS_COUNT, allNewsItems.length);
+      const visibleItems = allNewsItems.slice(0, visibleCount);
 
-      listEl.innerHTML = visibleItems.map((item, idx) => `
-        <li>
-          <button type="button" onclick="openNewsModal(${idx})"
-                  class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
-              <div class="flex items-center gap-2.5 shrink-0">
-                <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
-                <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}">
-                  ${escapeHtml(item.category)}
-                </span>
+      listEl.innerHTML = visibleItems.map((item, idx) => {
+        const badgeClass = getCategoryBadgeClass(item.category || "お知らせ");
+        return `
+          <li>
+            <button type="button" onclick="openNewsModal(${idx})"
+                    class="w-full py-3.5 px-2 -mx-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-left hover:bg-paperdark/70 transition-colors group">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 min-w-0">
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <time class="font-mono text-xs font-bold text-ink/70">${escapeHtml(item.date)}</time>
+                  <span class="px-2.5 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${badgeClass}">${escapeHtml(item.category || "お知らせ")}</span>
+                </div>
+                <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
+                  ${escapeHtml(item.title)}
+                </p>
               </div>
-              <p class="font-sans text-sm sm:text-base text-ink font-bold truncate group-hover:text-sunset transition-colors">
-                ${escapeHtml(item.title)}
-              </p>
-            </div>
-            <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
-              <span>詳細</span>
-              <span class="font-mono">→</span>
-            </span>
-          </button>
-        </li>
-      `).join("");
+              <span class="shrink-0 font-sans text-xs font-bold text-forest group-hover:text-sunset flex items-center gap-1 self-end sm:self-center">
+                <span>詳細</span>
+                <span class="font-mono">→</span>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join("");
 
       if (moreWrap && moreBtn) {
-        if (allNewsItems.length > NEWS_INITIAL_LIMIT) {
+        if (allNewsItems.length > INITIAL_NEWS_COUNT) {
           moreWrap.classList.remove("hidden");
-          moreBtn.textContent = isNewsExpanded
-            ? "閉じる ▲"
-            : `もっと見る（全${allNewsItems.length}件） ▼`;
+          moreBtn.textContent = isNewsExpanded ? "閉じる ▲" : "もっと見る ▼";
         } else {
           moreWrap.classList.add("hidden");
         }
@@ -1481,14 +1461,19 @@
       const item = allNewsItems[index];
       if (!item) return;
 
-      document.getElementById("news-modal-date").textContent = item.date;
+      const dateEl = document.getElementById("news-modal-date");
       const badgeEl = document.getElementById("news-modal-badge");
-      badgeEl.textContent = item.category;
-      badgeEl.className = `px-2 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category)}`;
-      document.getElementById("news-modal-title").textContent = item.title;
-      document.getElementById("news-modal-body").innerHTML = formatModalBodyHtml(item.body || item.title);
-
+      const titleEl = document.getElementById("news-modal-title");
+      const bodyEl = document.getElementById("news-modal-body");
       const modal = document.getElementById("news-modal");
+      if (!modal) return;
+
+      dateEl.textContent = item.date || "";
+      badgeEl.textContent = item.category || "お知らせ";
+      badgeEl.className = `px-2 py-0.5 rounded border border-ink font-sans text-[11px] font-bold ${getCategoryBadgeClass(item.category || "お知らせ")}`;
+      titleEl.textContent = item.title || "";
+      bodyEl.textContent = item.body || item.title || "";
+
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
@@ -1680,65 +1665,148 @@
     }
 
     /* ---------------------------------------------------------
-       6. PDFビューワーモーダル（スペース揺れ自動検出対応）
+       6. PDFビューワーモーダル（ファイル名揺れ・Content-Type厳格判定対応）
        --------------------------------------------------------- */
     const PDF_DOCS = {
       fd: {
         title: "FD宣言（お客さま本位の業務運営方針）",
         candidates: [
           "./FD宣言（有限会社サナルモータース）.pdf",
-          "./FD宣言（有限会社サナルモータース） .pdf"
+          "./FD宣言（有限会社サナルモータース） .pdf",
+          "./FD宣言（有限会社サナルモータース）　.pdf",
+          "./FD宣言(有限会社サナルモータース).pdf",
+          "./FD宣言.pdf"
         ]
       },
       kanyu: {
         title: "勧誘方針（金融商品販売法に基づく方針）",
         candidates: [
+          "./勧誘方針（有限会社サナルモータース） .pdf",
           "./勧誘方針（有限会社サナルモータース）.pdf",
-          "./勧誘方針（有限会社サナルモータース） .pdf"
+          "./勧誘方針（有限会社サナルモータース）　.pdf",
+          "./勧誘方針(有限会社サナルモータース) .pdf",
+          "./勧誘方針(有限会社サナルモータース).pdf",
+          "./勧誘方針 （有限会社サナルモータース）.pdf",
+          "./勧誘方針.pdf"
         ]
       },
       privacy: {
         title: "プライバシーポリシー（個人情報保護方針）",
         candidates: [
+          "./プライバシーポリシー（有限会社サナルモータース） .pdf",
           "./プライバシーポリシー（有限会社サナルモータース）.pdf",
-          "./プライバシーポリシー（有限会社サナルモータース） .pdf"
+          "./プライバシーポリシー（有限会社サナルモータース）　.pdf",
+          "./プライバシーポリシー(有限会社サナルモータース) .pdf",
+          "./プライバシーポリシー(有限会社サナルモータース).pdf",
+          "./プライバシーポリシー （有限会社サナルモータース）.pdf",
+          "./プライバシーポリシー.pdf"
         ]
       },
       regulation: {
         title: "個人情報の保護に関する規程",
         candidates: [
+          "./個人情報の保護に関する規程（有限会社サナルモータース） .pdf",
           "./個人情報の保護に関する規程（有限会社サナルモータース）.pdf",
-          "./個人情報の保護に関する規程（有限会社サナルモータース） .pdf"
+          "./個人情報の保護に関する規定（有限会社サナルモータース） .pdf",
+          "./個人情報の保護に関する規定（有限会社サナルモータース）.pdf",
+          "./個人情報の保護に関する規程（有限会社サナルモータース）　.pdf",
+          "./個人情報の保護に関する規程(有限会社サナルモータース) .pdf",
+          "./個人情報の保護に関する規程(有限会社サナルモータース).pdf",
+          "./個人情報の保護に関する規程.pdf",
+          "./個人情報の保護に関する規定.pdf"
         ]
       }
     };
 
-    async function resolveAvailablePdfUrl(candidates) {
-      for (const path of candidates) {
-        const encoded = encodeURI(path);
-        try {
-          const res = await fetch(encoded, { method: "HEAD" });
-          if (res.ok) return encoded;
-        } catch (e) {
-          // ネットワーク環境等によりHEADが失敗した場合は次の候補を確認
+    // Mac等でアップロードされた濁点・半濁点（NFD形式）や大文字拡張子（.PDF）も自動展開
+    function expandPdfCandidates(baseCandidates) {
+      const set = new Set();
+      baseCandidates.forEach(p => {
+        if (!p) return;
+        set.add(p);
+        set.add(p.normalize("NFC"));
+        set.add(p.normalize("NFD"));
+        if (p.endsWith(".pdf")) {
+          const upper = p.slice(0, -4) + ".PDF";
+          set.add(upper);
+          set.add(upper.normalize("NFC"));
+          set.add(upper.normalize("NFD"));
         }
+      });
+      return Array.from(set);
+    }
+
+    // 404のHTMLフォールバックを誤検知しないよう、実際にPDFであるかを厳密に確認
+    async function checkPdfCandidate(encodedUrl) {
+      try {
+        let res = await fetch(encodedUrl, { method: "HEAD", cache: "no-store" });
+        if (res.status === 405 || res.status === 501) {
+          res = await fetch(encodedUrl, {
+            method: "GET",
+            headers: { Range: "bytes=0-31" },
+            cache: "no-store"
+          });
+        }
+        if (!res.ok) return false;
+
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (ct.includes("pdf")) return true;
+        if (ct.includes("text/html")) return false;
+
+        // Content-Typeがoctet-stream等の場合は先頭バイトが %PDF か確認
+        const probe = await fetch(encodedUrl, {
+          method: "GET",
+          headers: { Range: "bytes=0-4" },
+          cache: "no-store"
+        });
+        if (!probe.ok) return false;
+        const headText = await probe.text();
+        return headText.startsWith("%PDF");
+      } catch (e) {
+        return false;
       }
-      return encodeURI(candidates[0]);
+    }
+
+    async function resolveAvailablePdfUrl(candidates) {
+      const expanded = expandPdfCandidates(candidates);
+      for (const path of expanded) {
+        const encoded = encodeURI(path);
+        const ok = await checkPdfCandidate(encoded);
+        if (ok) return encoded;
+      }
+      return null;
     }
 
     async function openPdfModalByKey(docKey) {
       const doc = PDF_DOCS[docKey];
       if (!doc) return;
 
-      document.getElementById("pdf-modal-title").textContent = doc.title;
       const modal = document.getElementById("pdf-modal");
+      const iframe = document.getElementById("pdf-modal-iframe");
+      const externalLink = document.getElementById("pdf-modal-external");
+      const statusBox = document.getElementById("pdf-modal-status");
+      const statusText = document.getElementById("pdf-modal-status-text");
+
+      document.getElementById("pdf-modal-title").textContent = doc.title;
+      iframe.src = "";
+      externalLink.href = "#";
+      statusText.textContent = "PDFを読み込んでいます...";
+      statusBox.classList.remove("hidden");
+
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
 
       const resolvedUrl = await resolveAvailablePdfUrl(doc.candidates);
-      document.getElementById("pdf-modal-external").href = resolvedUrl;
-      document.getElementById("pdf-modal-iframe").src = resolvedUrl;
+      if (resolvedUrl) {
+        statusBox.classList.add("hidden");
+        externalLink.href = resolvedUrl;
+        iframe.src = resolvedUrl;
+      } else {
+        const fallbackUrl = encodeURI(doc.candidates[0]);
+        externalLink.href = fallbackUrl;
+        statusText.textContent = "PDFファイルが見つかりませんでした。ファイル名をご確認ください。";
+      }
     }
 
     function closePdfModal() {
@@ -1747,6 +1815,8 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       document.getElementById("pdf-modal-iframe").src = "";
+      const statusBox = document.getElementById("pdf-modal-status");
+      if (statusBox) statusBox.classList.add("hidden");
       document.body.style.overflow = "";
     }
 
